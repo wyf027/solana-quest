@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 13 关 · 模块与可见性 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky2.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 04 · LEVEL 13</div>
+<h1>模块与可见性</h1><p class="intro">把计价逻辑藏进模块，只公开需要的入口。</p><h3><small>01</small>核心概念</h3><p>Cargo 包由清单描述。crate 是编译单元，mod 把代码划分为模块。路径中的双冒号连接层级，use 让名字更短。</p><h3><small>02</small>实现细节</h3><p>子模块内的函数默认对父模块私有。pub(super) 向父模块开放，pub 还受上级路径可见性限制。这里通过子模块的公开函数取价格。</p>
+<h3>实例推演</h3><pre>fn main() {
+    mod shop {
+        fn base() -&gt; i32 { 4 }
+        pub fn cost(n: i32) -&gt; i32 { base() * n }
+    }
+    println!(&quot;{}&quot;, shop::cost(2));
+}</pre><div data-standalone="12"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「12」。</p><pre>mod shop {
+    fn base() -&gt; i32 { 4 }
+    pub fn cost(n: i32) -&gt; i32 { base() * n }
+}
+println!(&quot;{}&quot;, shop::____);</pre>
+<details><summary>查看填空与推导</summary><pre>cost(3)</pre><p>公开函数把 4 乘以参数，直接从模块外访问私有 base 会触发 E0603。</p></details>
+<h3>自测</h3><details><summary>从外部访问这段代码里的 base 会发生什么？</summary><p>私有项访问报错。私有函数只在允许的模块范围内可访问。</p></details><h3>课后实战</h3><p>把 shop 移到项目的 src/shop.rs，保留公开的 cost，验证外层调用。</p>
+<a href="https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-12.html">← 上一讲</a><a class="primary" href="index.html#level/13">挑战第 13 关</a><a href="level-14.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

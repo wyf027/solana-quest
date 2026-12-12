@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 04 关 · 函数与控制流 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 01 · LEVEL 04</div>
+<h1>函数与控制流</h1><p class="intro">写一个函数，统计航线上的补给总数。</p><h3><small>01</small>核心概念</h3><p>函数用 fn 声明，参数写类型，箭头标出返回类型。末尾表达式能作为返回值，加分号后通常只留下单位值 ()。</p><h3><small>02</small>实现细节</h3><p>for 遍历范围。1..n 不含右端，1..=n 包含右端。if 也可以产生值，两个会返回的分支要有兼容类型。</p>
+<h3>实例推演</h3><pre>fn main() {
+    fn fuel(n: i32) -&gt; i32 {
+        let mut s = 0;
+        for i in 1..=n { s += i; }
+        if s &gt; 5 { s } else { 0 }
+    }
+    println!(&quot;{}&quot;, fuel(2));
+}</pre><div data-standalone="3"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「6」。</p><pre>fn fuel(n: i32) -&gt; i32 {
+    let mut s = 0;
+    for i in 1..=n { s += i; }
+    if s &gt; 5 { s } else { 0 }
+}
+println!(&quot;{}&quot;, fuel(____));</pre>
+<details><summary>查看填空与推导</summary><pre>3</pre><p>分别累加到 2、3、4 会得到 3、6、10。只有大于 5 的和才会直接返回。</p></details>
+<h3>自测</h3><details><summary>函数声明返回 i32，最后一行只写 s; 会怎样？</summary><p>类型不匹配。分号丢弃 s 的值，函数体得到 ()。</p></details><details><summary>1..4 会访问哪些整数？</summary><p>1、2、3。双点区间排除右端点。</p></details><details><summary>分支要返回整数，条件应是什么类型？</summary><p>bool。Rust 的 if 条件必须产生布尔值。</p></details><h3>课后实战</h3><p>实现补给计算器。分别验证 0、2、3、4 个站点，并写出实际循环次数。</p>
+<a href="https://doc.rust-lang.org/book/ch03-05-control-flow.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-03.html">← 上一讲</a><a class="primary" href="index.html#level/04">挑战第 04 关</a><a href="level-05.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

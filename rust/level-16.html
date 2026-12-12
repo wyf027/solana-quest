@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 16 关 · 哈希表计数 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky2.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 04 · LEVEL 16</div>
+<h1>哈希表计数</h1><p class="intro">把一串物品名变成可查询的库存表。</p><h3><small>01</small>核心概念</h3><p>HashMap&lt;K,V&gt; 用键查询值。同一个键再次 insert 会替换旧值。频率统计要读取旧值再累加，不能每次都写 1。</p><h3><small>02</small>实现细节</h3><p>entry(key).or_insert(0) 返回该键对应值的可变引用。星号解引用后即可递增。表的遍历顺序没有固定保证，测试时可直接查指定键。</p>
+<h3>实例推演</h3><pre>fn main() {
+    use std::collections::HashMap;
+    let mut map = HashMap::new();
+    for w in &quot;铁 铜 铁&quot;.split_whitespace() {
+        *map.entry(w).or_insert(0) += 1;
+    }
+    println!(&quot;{:?}&quot;, map.get(&quot;铁&quot;));
+}</pre><div data-standalone="15"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「Some(1)」。</p><pre>use std::collections::HashMap;
+let mut map = HashMap::new();
+for w in &quot;铁 铜 铁&quot;.split_whitespace() {
+    *map.entry(w).or_insert(0) += 1;
+}
+println!(&quot;{:?}&quot;, map.get(&quot;____&quot;));</pre>
+<details><summary>查看填空与推导</summary><pre>铜</pre><p>铁出现两次，铜出现一次。get 区分没有记录的键和值为零的键。</p></details>
+<h3>自测</h3><details><summary>为什么累加前使用 or_insert(0)？</summary><p>只在键缺失时放入初值。已有键会保留原值，因此可以持续累加。</p></details><details><summary>想按添加顺序保存每一笔进货记录，选什么？</summary><p>Vec。顺序记录允许重复，向量保留插入次序。</p></details><details><summary>遍历表并生成确定的报告前要做什么？</summary><p>按要求排序。哈希表不承诺固定遍历顺序。</p></details><h3>课后实战</h3><p>制作一个按空白切分的词频统计器。按次数降序、名称升序输出结果。</p>
+<a href="https://doc.rust-lang.org/book/ch08-03-hash-maps.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-15.html">← 上一讲</a><a class="primary" href="index.html#level/16">挑战第 16 关</a><a href="level-17.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

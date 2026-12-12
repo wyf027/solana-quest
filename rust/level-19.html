@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 19 关 · 生命周期 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky5.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 05 · LEVEL 19</div>
+<h1>生命周期</h1><p class="intro">判断返回的引用来自哪个输入。</p><h3><small>01</small>核心概念</h3><p>引用不能活得比所指向的数据更久。生命周期标注描述输入输出之间的关系，不会延长任何局部变量的生存时间。</p><h3><small>02</small>实现细节</h3><p>first 的返回值只借用 x。即使第二个参数在内部作用域结束时被释放，结果仍可读。若改成返回 y，当前签名没有保证它足够长。</p>
+<h3>实例推演</h3><pre>fn main() {
+    fn first&lt;&#x27;a&gt;(x: &amp;&#x27;a str, y: &amp;str) -&gt; &amp;&#x27;a str {
+        x
+    }
+    let result;
+    {
+        let temp = String::from(&quot;灯&quot;);
+        result = first(&quot;船&quot;, &amp;temp);
+    }
+    println!(&quot;{result}&quot;);
+}</pre><div data-standalone="18"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「港」。</p><pre>fn first&lt;&#x27;a&gt;(x: &amp;&#x27;a str, y: &amp;str) -&gt; &amp;&#x27;a str {
+    ____
+}
+let result;
+{
+    let temp = String::from(&quot;灯&quot;);
+    result = first(&quot;船&quot;, &amp;temp);
+}
+println!(&quot;{result}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>&quot;港&quot;</pre><p>返回 x 满足签名，字面量也足够长寿。返回 y 时签名没有提供相应保证，触发 E0621。</p></details>
+<h3>自测</h3><details><summary>这个函数签名允许结果依赖谁？</summary><p>第一个参数的有效期。输出与 x 共用生命周期参数。静态字面量也能满足它。</p></details><h3>课后实战</h3><p>实现返回两个字符串中较长者的函数。分别试两个输入都在外层和一个在内层的用法。</p>
+<a href="https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-18.html">← 上一讲</a><a class="primary" href="index.html#level/19">挑战第 19 关</a><a href="level-20.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

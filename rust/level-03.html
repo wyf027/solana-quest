@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 03 关 · 类型与数组 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 01 · LEVEL 03</div>
+<h1>类型与数组</h1><p class="intro">用数组下标读取仓库，区分整数与小数运算。</p><h3><small>01</small>核心概念</h3><p>Rust 会推导类型，也可用冒号显式指定。u16 是 16 位无符号整数，usize 常用作下标。数组内元素类型相同，长度固定。元组可以混合类型。</p><h3><small>02</small>实现细节</h3><p>下标从 0 开始。读 a[1] 是第二项。正整数相除丢弃小数部分。可能越界的下标优先用 get，后面会学到它返回的 Option。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let a: [u16; 3] = [7, 12, 19];
+    let cargo = (a[0], &quot;铜&quot;);
+    println!(&quot;{}{}&quot;, cargo.0 / 2, cargo.1);
+}</pre><div data-standalone="2"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「3铜」。</p><pre>let a: [u16; 3] = [7, 12, 19];
+let cargo = (a[____], &quot;铜&quot;);
+println!(&quot;{}{}&quot;, cargo.0 / 2, cargo.1);</pre>
+<details><summary>查看填空与推导</summary><pre>0</pre><p>按下标从 0 取元素，再做整数除法。7 除以 2 只保留整数部分 3。</p></details>
+<h3>自测</h3><details><summary>如何表示三个 u16 组成的数组类型？</summary><p>[u16; 3]。方括号中先写元素类型，再写固定长度。</p></details><h3>课后实战</h3><p>用三个重量组成数组。比较整数除以 2 和转换成 f64 后除以 2.0 的结果。</p>
+<a href="https://doc.rust-lang.org/book/ch03-02-data-types.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-02.html">← 上一讲</a><a class="primary" href="index.html#level/03">挑战第 03 关</a><a href="level-04.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

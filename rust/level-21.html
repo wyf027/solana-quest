@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 21 关 · 迭代器管道 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 06 · LEVEL 21</div>
+<h1>迭代器管道</h1><p class="intro">把库存筛选、转换与汇总连接起来。</p><h3><small>01</small>核心概念</h3><p>迭代器通过 next 逐个产生元素。iter 借用元素，iter_mut 借出可变引用，按值对 Vec 调用 into_iter 会取得其中的元素。</p><h3><small>02</small>实现细节</h3><p>filter 和 map 按需工作，sum、collect 等消费者才会推进管道。本例从整数范围取值，筛选后翻倍再求和。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let total: i32 = (1..=5)
+        .filter(|&amp;x| x % 2 == 0)
+        .map(|x| x * 2)
+        .sum();
+    println!(&quot;{total}&quot;);
+}</pre><div data-standalone="20"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「12」。</p><pre>let total: i32 = (1..=5)
+    .filter(|&amp;x| ____)
+    .map(|x| x * 2)
+    .sum();
+println!(&quot;{total}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>x % 2 == 0</pre><p>依次筛选、翻倍并求和。偶数分支保留 2 和 4，大于 2 的分支保留 3、4 和 5。</p></details>
+<h3>自测</h3><details><summary>只创建 map 但从不消费，会处理完所有值吗？</summary><p>不会，适配器按需工作。需要消费者拉取元素，映射逻辑才会运行。</p></details><h3>课后实战</h3><p>给管道加上 take(2)，比较它放在 filter 前后的差异。</p>
+<a href="https://doc.rust-lang.org/book/ch13-02-iterators.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-20.html">← 上一讲</a><a class="primary" href="index.html#level/21">挑战第 21 关</a><a href="level-22.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 26 关 · 通道传信 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky7.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 07 · LEVEL 26</div>
+<h1>通道传信</h1><p class="intro">用消息把补给送到接收端。</p><h3><small>01</small>核心概念</h3><p>mpsc::channel 产生发送端 tx 和接收端 rx。多个生产者可以各持有一个发送端，接收端按消息到达顺序取值。</p><h3><small>02</small>实现细节</h3><p>send 成功会把值交给通道。recv 在没有消息且仍有发送端时等待。所有发送端都释放且缓冲耗尽后，recv 返回错误。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let (tx, rx) = std::sync::mpsc::channel();
+    tx.send(7).unwrap();
+    drop(tx);
+    println!(&quot;{:?}&quot;, rx.iter().collect::&lt;Vec&lt;_&gt;&gt;());
+}</pre><div data-standalone="25"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「[Some(3)]」。</p><pre>let (tx, rx) = std::sync::mpsc::channel();
+tx.send(____).unwrap();
+drop(tx);
+println!(&quot;{:?}&quot;, rx.iter().collect::&lt;Vec&lt;_&gt;&gt;());</pre>
+<details><summary>查看填空与推导</summary><pre>Some(3)</pre><p>发送一个元素后通道关闭。调试格式会保留字符串引号以及 Option 的变体名。</p></details>
+<h3>自测</h3><details><summary>为何示例需要 drop(tx)？</summary><p>让迭代器读完后结束。只要还有发送端，迭代器就可能继续等下一条消息。</p></details><h3>课后实战</h3><p>克隆发送端，发出两封信，确保所有发送端释放后接收循环才退出。</p>
+<a href="https://doc.rust-lang.org/book/ch16-02-message-passing.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-25.html">← 上一讲</a><a class="primary" href="index.html#level/26">挑战第 26 关</a><a href="level-27.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

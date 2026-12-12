@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 30 关 · 逐行搜寻 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky4.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 08 · LEVEL 30</div>
+<h1>逐行搜寻</h1><p class="intro">从航海日志中筛出包含关键词的整行。</p><h3><small>01</small>核心概念</h3><p>fs::read_to_string 读取 UTF-8 文件并返回 Result。先处理文件不存在或解码失败，再把文本借给搜索函数。</p><h3><small>02</small>实现细节</h3><p>lines 将文本拆成不带行尾换行符的切片。contains 按原样匹配连续子串，默认区分大小写。练习使用内存文本，以便离线复现。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let log = &quot;Rust\nrustacean\ncrab&quot;;
+    for line in log.lines() {
+        if line.contains(&quot;Rust&quot;) { println!(&quot;{line}&quot;); }
+    }
+}</pre><div data-standalone="29"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「Rust」。</p><pre>let log = &quot;Rust\nrustacean\ncrab&quot;;
+for line in log.lines() {
+    if line.contains(____) { println!(&quot;{line}&quot;); }
+}</pre>
+<details><summary>查看填空与推导</summary><pre>&quot;Rust&quot;</pre><p>按大小写逐行查找，ra 只在最后一行 crab 中连续出现。</p></details>
+<h3>自测</h3><details><summary>为什么搜索 rust 找不到 Rust？</summary><p>默认区分大小写。R 和 r 是不同字符，先规范化大小写才能忽略这一差别。</p></details><h3>课后实战</h3><p>创建 notes.txt，读入文件并打印匹配行及其从 1 开始的行号。</p>
+<a href="https://doc.rust-lang.org/book/ch12-02-reading-a-file.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-29.html">← 上一讲</a><a class="primary" href="index.html#level/30">挑战第 30 关</a><a href="level-31.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

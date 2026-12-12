@@ -229,7 +229,7 @@ function tile(id,cls='',palette={}){
 }
 function mob(i,cls=''){
  const sets=['baff83 60e886 1aa978 126875','9aeeff 4eb2ff 6464d4 433992','ffec97 ffa548 d25849 823257','eac8ff b185ff 7354d6 454096','ffcde7 f583b3 cf4b84 804067','fffda1 e9bc5d a57530 663955','a6fffb 49e1ce 2a9fbf 1e597a','ffbfcb f66e93 ac4f81 64467b','fff4ac ffc14c ec7142 9e3b35','d2f6ff 8de6ff 447ed0 23379d','cec9ff 9e8ff4 7055bd 42386c','cbf9ff 69d6ff 4281ff 2244aa','ffdc82 ff9069 e34b63 a73354','d7f88f 79dd77 42ad85 268378','b8dfff 6e9dfc 6b59cb 442d92','ffed99 ffa944 db5090 702978'];
- const [x,m,t,z]=sets[i].split(' ').map(c=>'#'+c);return tile(['slime','ghost','slime','wing'][i%4],cls,{x,m,t,z});
+ const [x,m,t,z]=sets[i%sets.length].split(' ').map(c=>'#'+c);return tile(['slime','ghost','slime','wing'][i%4],cls,{x,m,t,z});
 }
 function icon(name,size=20){
  const p={sound:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19',silent:'M3 9H7L12 5V19L7 15H3ZM16 10L21 15M21 10L16 15',left:'M15 5L8 12L15 19',right:'M9 5L16 12L9 19',close:'M5 5L19 19M19 5L5 19',back:'M10 5L3 12L10 19M4 12H21',next:'M14 5L21 12L14 19M3 12H20',settings:'M4 6H8M12 6H20M8 4H12V8H8ZM4 17H13M17 17H20M13 15H17V19H13Z',ext:'M13 4H20V11M20 4L10 14M8 5H4V20H19V16',menu:'M3 6H5M10 6H21M3 12H5M10 12H21M3 18H5M10 18H21',hint:'M9 17C9 14 5 13 5 9A7 7 0 1 1 19 9C19 13 15 14 15 17ZM10 21H14',book:'M3 5Q8 3 12 6Q16 3 21 5V19Q16 17 12 20Q8 17 3 19ZM12 6V20',award:'M7 3H17V9Q17 15 12 15Q7 15 7 9ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 15V20M8 21H16',globe:'M3 12H21M12 3Q3 12 12 21Q21 12 12 3M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12'};

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 25 关 · 线程携货 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky7.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 07 · LEVEL 25</div>
+<h1>线程携货</h1><p class="intro">把货物交给线程，在主线程收回计算结果。</p><h3><small>01</small>核心概念</h3><p>thread::spawn 创建线程并返回 JoinHandle。线程可能比当前函数活得更久，move 闭包可以把拥有的数据带进线程。</p><h3><small>02</small>实现细节</h3><p>join 等待线程结束，成功时取回返回值。线程发生 panic 时，join 返回 Err。多个线程的打印顺序无法靠启动顺序保证。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let cargo = String::from(&quot;ore&quot;);
+    let t = std::thread::spawn(move || cargo.len());
+    println!(&quot;{}&quot;, t.join().unwrap());
+}</pre><div data-standalone="24"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「oreore」。</p><pre>let cargo = String::from(&quot;ore&quot;);
+let t = std::thread::spawn(move || ____);
+println!(&quot;{}&quot;, t.join().unwrap());</pre>
+<details><summary>查看填空与推导</summary><pre>cargo.repeat(2)</pre><p>线程返回的是长度、重复后的字符串或大写结果，join 让主线程取得这个值。</p></details>
+<h3>自测</h3><details><summary>怎样等子线程完成并接收返回值？</summary><p>调用句柄的 join。join 明确同步线程，休眠无法保证另一个线程完成。</p></details><h3>课后实战</h3><p>把三批矿石分别交给三个线程统计长度，再逐个 join 并求和。</p>
+<a href="https://doc.rust-lang.org/book/ch16-01-threads.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-24.html">← 上一讲</a><a class="primary" href="index.html#level/25">挑战第 25 关</a><a href="level-26.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

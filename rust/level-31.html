@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 31 关 · 借用搜索结果 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky4.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 08 · LEVEL 31</div>
+<h1>借用搜索结果</h1><p class="intro">编写一个返回原文切片的搜索函数。</p><h3><small>01</small>核心概念</h3><p>先写一个失败测试，定义关键词、输入和预期结果。最小实现通过后再重构。测试还要覆盖空输入、多个匹配和无匹配。</p><h3><small>02</small>实现细节</h3><p>Vec&lt;&amp;&#x27;a str&gt; 存放原文中的切片。返回值借用 text，因此 text 与输出共享生命周期参数，查询词 q 可以在搜索结束后释放。</p>
+<h3>实例推演</h3><pre>fn main() {
+    fn search&lt;&#x27;a&gt;(q: &amp;str, text: &amp;&#x27;a str) -&gt; Vec&lt;&amp;&#x27;a str&gt; {
+        text.lines().filter(|s| s.contains(q)).collect()
+    }
+    let hits = search(&quot;red&quot;, &quot;red\nred fox\nblue&quot;);
+    println!(&quot;{}&quot;, hits.len());
+}</pre><div data-standalone="30"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「1」。</p><pre>fn search&lt;&#x27;a&gt;(q: &amp;str, text: &amp;&#x27;a str) -&gt; Vec&lt;&amp;&#x27;a str&gt; {
+    text.lines().filter(|s| s.contains(q)).collect()
+}
+let hits = search(____, &quot;red\nred fox\nblue&quot;);
+println!(&quot;{}&quot;, hits.len());</pre>
+<details><summary>查看填空与推导</summary><pre>&quot;fox&quot;</pre><p>red 命中两行，fox 只在第二行出现，cat 在原文中没有匹配。</p></details>
+<h3>自测</h3><details><summary>为什么返回值的生命周期绑定到 text？</summary><p>切片来自原文。Vec 拥有切片组成的列表，字符数据仍属于原文。</p></details><h3>课后实战</h3><p>用 #[test] 和 assert_eq! 验证大小写、空文件和多行结果，再运行 cargo test。</p>
+<a href="https://doc.rust-lang.org/book/ch12-04-testing-the-librarys-functionality.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-30.html">← 上一讲</a><a class="primary" href="index.html#level/31">挑战第 31 关</a><a href="level-32.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

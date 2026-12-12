@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 09 关 · 结构体与方法 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 03 · LEVEL 09</div>
+<h1>结构体与方法</h1><p class="intro">封装矿车载重，用方法控制它能装多少。</p><h3><small>01</small>核心概念</h3><p>struct 把有名字的字段组成一个类型。impl 为这个类型定义方法。通过点号调用时，接收者会作为 self 传入。</p><h3><small>02</small>实现细节</h3><p>&amp;self 可以读取，&amp;mut self 可以修改，self 按值接收对象。这里的装载操作需要可变借用，超过容量时限制在 10。</p>
+<h3>实例推演</h3><pre>fn main() {
+    struct Cart { load: u32 }
+    impl Cart {
+        fn add(&amp;mut self, n: u32) {
+            self.load = (self.load + n).min(10);
+        }
+    }
+    let mut c = Cart { load: 3 };
+    c.add(2);
+    println!(&quot;{}&quot;, c.load);
+}</pre><div data-standalone="8"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「5」。</p><pre>struct Cart { load: u32 }
+impl Cart {
+    fn add(&amp;mut self, n: u32) {
+        self.load = (self.load + n).min(10);
+    }
+}
+let mut c = Cart { load: 3 };
+c.add(____);
+println!(&quot;{}&quot;, c.load);</pre>
+<details><summary>查看填空与推导</summary><pre>2</pre><p>初始负载为 3，加货后与上限 10 取较小值。</p></details>
+<h3>自测</h3><details><summary>只读载重且保留矿车，应选哪个接收者？</summary><p>&amp;self。共享借用不消耗对象，也不要求调用者持有可变绑定。</p></details><h3>课后实战</h3><p>增加 remaining 方法，测试空车、恰好装满和超载。</p>
+<a href="https://doc.rust-lang.org/book/ch05-03-method-syntax.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-08.html">← 上一讲</a><a class="primary" href="index.html#level/09">挑战第 09 关</a><a href="level-10.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

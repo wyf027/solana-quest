@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 07 关 · 共享与可变借用 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 02 · LEVEL 07</div>
+<h1>共享与可变借用</h1><p class="intro">试着让两个人同时借阅航海日志。</p><h3><small>01</small>核心概念</h3><p>&amp;String 允许共享读取，&amp;mut String 允许独占修改。借用期间所有权仍属于原变量。对同一数据，可有多个共享借用，或一个排他的可变借用。</p><h3><small>02</small>实现细节</h3><p>借用可能在引用最后一次使用时结束。以下程序最后还会打印 view，因此在这之前用 log.push 修改原文会和共享读取冲突。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let mut log = String::from(&quot;A&quot;);
+    let view = &amp;log;
+    println!(&quot;读&quot;);
+    println!(&quot;{view}&quot;);
+}</pre><div data-standalone="6"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「1 → A」。</p><pre>let mut log = String::from(&quot;A&quot;);
+let view = &amp;log;
+____
+println!(&quot;{view}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>println!(&quot;{}&quot;, view.len());</pre><p>view 在最后一行仍被使用。此时修改 log 会触发 E0502，两次读取可以共存。</p></details>
+<h3>自测</h3><details><summary>想在读取后修改日志，通常应怎样安排？</summary><p>先完成共享引用的最后一次读取。按顺序结束读取，再申请写入即可消除重叠。</p></details><h3>课后实战</h3><p>把 push 移到最后一次打印 view 之后。打印新日志，比较编译结果。</p>
+<a href="https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-06.html">← 上一讲</a><a class="primary" href="index.html#level/07">挑战第 07 关</a><a href="level-08.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

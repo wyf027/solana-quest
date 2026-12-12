@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 01 关 · 初识 Cargo | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 01 · LEVEL 01</div>
+<h1>初识 Cargo</h1><p class="intro">让第一艘飞艇报出自己的编号。</p><h3><small>01</small>核心概念</h3><p>Cargo 管理 Rust 项目。安装好工具链后，cargo new airship 创建项目，进入 airship 后用 cargo run 构建并运行。二进制项目的入口通常在 src/main.rs 的 fn main()。</p><h3><small>02</small>实现细节</h3><p>println! 是一个宏。花括号留出位置，后面的表达式算完再填进去。用 cargo check 可以快速检查类型，不会运行程序。</p>
+<h3>实例推演</h3><pre>fn main() {
+    println!(&quot;飞艇 {}&quot;, 1);
+}</pre><div data-standalone="0"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「飞艇 5」。</p><pre>println!(&quot;飞艇 {}&quot;, ____);</pre>
+<details><summary>查看填空与推导</summary><pre>2 + 3</pre><p>先算占位符对应的整数表达式，再把十进制结果接在飞艇名称后面。</p></details>
+<h3>自测</h3><details><summary>只想检查类型，应运行哪条命令？</summary><p>cargo check。check 只检查，run 会实际启动，new 创建目录。</p></details><h3>课后实战</h3><p>创建 airship 项目，把编号和港口名放进不同的占位符，用 cargo run 验证。</p>
+<a href="https://doc.rust-lang.org/book/ch01-03-hello-cargo.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><span></span><a class="primary" href="index.html#level/01">挑战第 01 关</a><a href="level-02.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

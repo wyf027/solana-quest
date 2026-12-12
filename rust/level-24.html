@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 24 关 · 共享所有权 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 06 · LEVEL 24</div>
+<h1>共享所有权</h1><p class="intro">分清引用计数和可变借用检查。</p><h3><small>01</small>核心概念</h3><p>Rc&lt;T&gt; 允许单线程中有多个拥有者。Rc::clone 增加强引用计数，不复制内部数据。最后一个强引用消失后值被释放。</p><h3><small>02</small>实现细节</h3><p>RefCell&lt;T&gt; 把借用检查放到运行时。borrow_mut 要求没有活跃冲突。try_borrow_mut 可在冲突时返回错误。Weak 不保持对象存活，适合打破环。</p>
+<h3>实例推演</h3><pre>fn main() {
+    use std::{rc::Rc, cell::RefCell};
+    let a = Rc::new(RefCell::new(2));
+    let b = Rc::clone(&amp;a);
+    *b.borrow_mut() += 1;
+    println!(&quot;{} / {}&quot;, a.borrow(), Rc::strong_count(&amp;a));
+}</pre><div data-standalone="23"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「3 / 2」。</p><pre>use std::{rc::Rc, cell::RefCell};
+let a = Rc::new(RefCell::new(2));
+let b = Rc::clone(&amp;a);
+*b.borrow_mut() += ____;
+println!(&quot;{} / {}&quot;, a.borrow(), Rc::strong_count(&amp;a));</pre>
+<details><summary>查看填空与推导</summary><pre>1</pre><p>a 和 b 指向同一份初始值 2。借用守卫不增加 Rc 强引用数。</p></details>
+<h3>自测</h3><details><summary>共享变量需要运行时可变借用检查，谁来负责？</summary><p>RefCell。Rc 管理共享所有权，RefCell 检查动态借用。</p></details><details><summary>同一份值有两个强引用，释放一个后怎样？</summary><p>剩余引用仍可使用。还有一个拥有者，值会保留。</p></details><details><summary>想阻止两个节点互相保持存活，可以怎么做？</summary><p>把返回父节点的边改为 Weak。Weak 不增加强引用计数。</p></details><h3>课后实战</h3><p>持有一个共享借用，再用 try_borrow_mut 尝试修改。释放共享借用后再试。</p>
+<a href="https://doc.rust-lang.org/book/ch15-05-interior-mutability.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-23.html">← 上一讲</a><a class="primary" href="index.html#level/24">挑战第 24 关</a><a href="level-25.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

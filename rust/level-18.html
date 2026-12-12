@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 18 关 · Trait 能力 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky5.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 05 · LEVEL 18</div>
+<h1>Trait 能力</h1><p class="intro">按行为而非具体类型选择货物。</p><h3><small>01</small>核心概念</h3><p>trait 定义一组行为契约，具体类型用 impl 实现。泛型参数声明 T: Weight 后，函数体就能调用该能力提供的方法。</p><h3><small>02</small>实现细节</h3><p>trait 可以提供默认实现。泛型静态分发适合编译时已知的类型，&amp;dyn Trait 可用于运行时选择符合条件的具体实现。</p>
+<h3>实例推演</h3><pre>fn main() {
+    trait Weight { fn kg(&amp;self) -&gt; u32; }
+    struct Boxed(u32);
+    impl Weight for Boxed {
+        fn kg(&amp;self) -&gt; u32 { self.0 * 3 }
+    }
+    fn weigh&lt;T: Weight&gt;(x: T) -&gt; u32 { x.kg() }
+    println!(&quot;{}&quot;, weigh(Boxed(2)));
+}</pre><div data-standalone="17"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「6」。</p><pre>trait Weight { fn kg(&amp;self) -&gt; u32; }
+struct Boxed(u32);
+impl Weight for Boxed {
+    fn kg(&amp;self) -&gt; u32 { self.0 * 3 }
+}
+fn weigh&lt;T: Weight&gt;(x: T) -&gt; u32 { x.kg() }
+println!(&quot;{}&quot;, weigh(____));</pre>
+<details><summary>查看填空与推导</summary><pre>Boxed(2)</pre><p>Boxed 的重量是内部数字的三倍。u32 没有实现这里自定义的 Weight，触发 E0277。</p></details>
+<h3>自测</h3><details><summary>T: Weight 对调用者有什么要求？</summary><p>传入类型实现 Weight。约束表达类型具备的能力，方法与字段不同。</p></details><h3>课后实战</h3><p>给另一个类型 Bag 实现 Weight，让已有函数接受两种物品。</p>
+<a href="https://doc.rust-lang.org/book/ch10-02-traits.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-17.html">← 上一讲</a><a class="primary" href="index.html#level/18">挑战第 18 关</a><a href="level-19.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

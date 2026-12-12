@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 08 关 · 切片侦察 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 02 · LEVEL 08</div>
+<h1>切片侦察</h1><p class="intro">在不复制整段文字的情况下截取港口名。</p><h3><small>01</small>核心概念</h3><p>&amp;str 是字符串切片，描述一段有效 UTF-8 数据。范围两端按字节偏移计算。示例中一个汉字占三个字节，A 占一个。</p><h3><small>02</small>实现细节</h3><p>直接按错误边界切片会导致运行时 panic。get 检查边界，失败返回 None。切片是借用，使用期间原数据必须仍然有效。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let s = &quot;海港A&quot;;
+    println!(&quot;{:?}&quot;, s.get(0..3));
+}</pre><div data-standalone="7"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「Some(&quot;海港A&quot;)」。</p><pre>let s = &quot;海港A&quot;;
+println!(&quot;{:?}&quot;, s.get(0..____));</pre>
+<details><summary>查看填空与推导</summary><pre>7</pre><p>海和港各占三个字节，A 占一个。终点 4 落在港字内部，get 会返回 None。</p></details>
+<h3>自测</h3><details><summary>字符串里的 海 占 3 字节，取 0..1 会得到什么？</summary><p>get 返回 None。下标 1 落在 UTF-8 字符内部。</p></details><details><summary>只想阅读一段文本，参数优先用什么？</summary><p>&amp;str。&amp;str 可以借用字面量或 String 的文本，无需转移所有权。</p></details><details><summary>返回对函数内新建 String 的引用为什么不行？</summary><p>函数结束时所有者已经被释放。引用必须指向仍然有效的数据。</p></details><h3>课后实战</h3><p>写函数 first_word 接收 &amp;str 并返回第一个词的切片。验证空串、中文和前导空格。</p>
+<a href="https://doc.rust-lang.org/book/ch04-03-slices.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-07.html">← 上一讲</a><a class="primary" href="index.html#level/08">挑战第 08 关</a><a href="level-09.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

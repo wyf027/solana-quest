@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 28 关 · 唤醒 Future | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky7.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 07 · LEVEL 28</div>
+<h1>唤醒 Future</h1><p class="intro">推动一个异步任务直到拿到结果。</p><h3><small>01</small>核心概念</h3><p>async 块产生 Future。创建它时不会执行块体。执行器轮询 Future，得到 Ready 表示完成，得到 Pending 则需要等待唤醒。await 允许外围任务在等待期间让出执行权。</p><h3><small>02</small>实现细节</h3><p>本例用 pin! 固定 Future，再手工轮询一次。内层任务立刻就绪，因此可用空唤醒器。真实的网络或定时器任务需要能响应唤醒的执行器。</p>
+<h3>实例推演</h3><pre>fn main() {
+    use std::task::{Context, Waker};
+    let mut f = std::pin::pin!(async {
+        let n = async { 6 }.await;
+        n + 1
+    });
+    let mut cx = Context::from_waker(Waker::noop());
+    println!(&quot;{:?}&quot;, std::future::Future::poll(f.as_mut(), &amp;mut cx));
+}</pre><div data-standalone="27"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「Ready(12)」。</p><pre>use std::task::{Context, Waker};
+let mut f = std::pin::pin!(async {
+    let n = async { 6 }.await;
+    ____
+});
+let mut cx = Context::from_waker(Waker::noop());
+println!(&quot;{:?}&quot;, std::future::Future::poll(f.as_mut(), &amp;mut cx));</pre>
+<details><summary>查看填空与推导</summary><pre>n * 2</pre><p>内部 Future 在第一次轮询就返回 6，外层再把表达式的结果包装为 Ready。</p></details>
+<h3>自测</h3><details><summary>Future 返回 Pending 表示什么？</summary><p>结果还没准备好。执行器通常会在收到唤醒后重新轮询。</p></details><details><summary>哪种组合适合多线程共享可变计数器？</summary><p>Arc&lt;Mutex&lt;i32&gt;&gt;。Rc 的引用计数不能在线程间安全共享。</p></details><details><summary>要让通道接收端自然读到结束，需要满足什么？</summary><p>发送端全部释放且队列已空。只要还能发来消息，阻塞接收就可能继续等待。</p></details><h3>课后实战</h3><p>把内层任务改为 std::future::pending::&lt;i32&gt;()，观察一次轮询的返回值。不要忙循环等待。</p>
+<a href="https://doc.rust-lang.org/book/ch17-01-futures-and-syntax.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-27.html">← 上一讲</a><a class="primary" href="index.html#level/28">挑战第 28 关</a><a href="level-29.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

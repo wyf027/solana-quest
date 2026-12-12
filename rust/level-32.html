@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 32 关 · 终章 · 日志猎手 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky4.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 08 · LEVEL 32</div>
+<h1>终章 · 日志猎手</h1><p class="intro">集成参数、文件读取、匹配模式与错误处理。</p><h3><small>01</small>核心概念</h3><p>将配置解析、纯搜索函数和输入输出拆开。示例用变量模拟 IGNORE_CASE，完整版从环境读取开关。忽略大小写时将关键词和候选行都转为小写，输出仍保留原文。</p><h3><small>02</small>实现细节</h3><p>匹配行写到标准输出，错误用 eprintln! 发往标准错误并返回失败退出码。这样重定向到文件时，搜索结果就不会混入错误提示。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let insensitive = true;
+    let query = &quot;rust&quot;;
+    let log = &quot;Rust\nRUST\nCargo&quot;;
+    for line in log.lines() {
+        let hit = if insensitive {
+            line.to_lowercase().contains(&amp;query.to_lowercase())
+        } else { line.contains(query) };
+        if hit { println!(&quot;{line}&quot;); }
+    }
+}</pre><div data-standalone="31"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「Rust → RUST → Cargo」。</p><pre>let insensitive = true;
+let query = ____;
+let log = &quot;Rust\nRUST\nCargo&quot;;
+for line in log.lines() {
+    let hit = if insensitive {
+        line.to_lowercase().contains(&amp;query.to_lowercase())
+    } else { line.contains(query) };
+    if hit { println!(&quot;{line}&quot;); }
+}</pre>
+<details><summary>查看填空与推导</summary><pre>&quot;r&quot;</pre><p>不区分大小写时，单个 r 同时命中 Rust、RUST 和 Cargo。输出沿用原来的大小写。</p></details>
+<h3>自测</h3><details><summary>怎样让管道只接收匹配结果？</summary><p>用 eprintln! 打印错误。默认管道接收标准输出，标准错误可单独处理。</p></details><details><summary>忽略大小写时怎样保留原始日志？</summary><p>用转换后的文本判断，输出原行。比较和输出可以使用不同的值。</p></details><details><summary>希望缺少参数时也能向脚本报告失败，应该如何处理？</summary><p>输出用法并返回失败退出码。命令行程序通过退出码通知调用者是否成功。</p></details><h3>课后实战</h3><p>下载 minigrep.rs，运行 rustc --edition=2024 minigrep.rs，再用 IGNORE_CASE=1 ./minigrep rust notes.txt 试搜。为它增加行号选项和测试。</p>
+<a href="https://doc.rust-lang.org/book/ch12-05-working-with-environment-variables.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-31.html">← 上一讲</a><a class="primary" href="index.html#level/32">挑战第 32 关</a><a href="minigrep.rs" download>下载源码</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

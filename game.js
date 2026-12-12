@@ -1,18 +1,21 @@
 'use strict'
 const $=sel=>document.querySelector(sel), app=$('#app'), dialog=$('#overlay')
-const chapters=['启程群岛','赤霞神社','极光雪境','星穹之城']
-const subjects=['Solana 基础入门','链上程序与安全','DeFi 与支付协议','移动开发与部署']
-const medals=['空岛探险家','合约守护者','协议解谜师','星穹开发者']
-const source='https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/'
-const key='sq:save:1', pad=n=>String(n).padStart(2,'0'), boss=i=>i%4===3, reward=i=>boss(i)?200:100
+const isRust=document.documentElement.dataset.course==='rust'
+const nameOfCourse=isRust?'Rust':'Solana',total=course.length
+const switchUrl=(isRust?'../':'rust/')+(location.protocol==='file:'?'index.html':'')
+const chapters=isRust?['铸火港','青藤群岛','紫晶矿场','红叶神社','远航群岛','极光雪境','熔岩堡垒','星穹之城']:['启程群岛','赤霞神社','极光雪境','星穹之城']
+const subjects=isRust?['Cargo 与基础语法','所有权与借用','枚举与错误处理','模块与集合','泛型与生命周期','迭代器与智能指针','并发与异步','命令行实战']:['Solana 基础入门','链上程序与安全','DeFi 与支付协议','移动开发与部署']
+const medals=isRust?['熔炉学徒','借用守卫','模式领航员','集合术士','泛型舵手','指针法师','并发骑士','日志猎手']:['空岛探险家','合约守护者','协议解谜师','星穹开发者']
+const source=isRust?'https://doc.rust-lang.org/book/':'https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/'
+const key=isRust?'rq:save:1':'sq:save:1', pad=n=>String(n).padStart(2,'0'), boss=i=>i%4===3, reward=i=>boss(i)?200:100
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const html=i=>'level-'+pad(i+1)+'.html'
 const btn=(a,s,c='',attr='')=>'<button type="button" data-action="'+a+'" class="'+c+'" '+attr+'>'+s+'</button>'
-function fresh(){return {v:1,stars:[],run:null,errors:[],sound:true}}
+function fresh(){return {v:1,course:nameOfCourse,stars:[],run:null,errors:[],sound:true}}
 function valid(x){
  let r=x?.run,num=Number.isInteger
- return x?.v===1 && typeof x.sound==='boolean' && Array.isArray(x.stars)&&x.stars.length<=16&&x.stars.every(i=>[1,2,3].includes(i)) &&
- Array.isArray(x.errors)&&x.errors.length<=16&&x.errors.every(i=>num(i)&&course[i]) &&
+ return x?.v===1 && (x.course??'Solana')===nameOfCourse && typeof x.sound==='boolean' && Array.isArray(x.stars)&&x.stars.length<=total&&x.stars.every(i=>[1,2,3].includes(i)) &&
+ Array.isArray(x.errors)&&x.errors.length<=total&&x.errors.every(i=>num(i)&&course[i]) &&
  (r===null || (num(r?.i)&&course[r.i]&&r.i===x.stars.length&&[0,1,2].includes(r.step)&&num(r.hp)&&r.hp>=0&&r.hp<=3&&num(r.q)&&r.q>=0&&r.q<course[r.i].quiz.length&&num(r.miss)&&r.miss>=0&&typeof r.labDone==='boolean'&&(r.answer==null||[1,2,3].includes(r.answer))&&(r.step===0||r.step===1||r.labDone)))
 }
 let s=fresh(),memory=false,selected=0,world=0,mode='map',run=null,toastTimer,ctx,pick=[],chosen=-1,labOptions=[],fightOptions=[],backup,reviewing=false
@@ -28,17 +31,17 @@ function tone(type='click'){
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function toast(t){const box=$('#toast');box.textContent=t;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),2850)}
 const xp=()=>s.stars.reduce((n,v,i)=>n+reward(i),0)
-const current=()=>Math.min(15,s.stars.length)
+const current=()=>Math.min(total-1,s.stars.length)
 const stars=n=>[1,2,3].map(i=>tile('star',i>n?'dim':'')).join('')
 function header(){
- $('header').innerHTML=btn('home','<img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span>','logo')+
+ $('header').innerHTML=btn('home','<img src="assets/icon.svg" alt=""><span>'+nameOfCourse+' <em>Quest</em></span>','logo')+
  '<nav>'+[['home','冒险地图','map'],['list','关卡手册','scroll'],['awards','成就','cup']].map(([a,name,p])=>btn(a,tile(p)+'<span>'+name+'</span>',a==='home'&&mode==='map'?'active':'','aria-label="'+name+'"')).join('')+'</nav>'+
- '<div class="account">'+btn('awards',tile('gem')+'<b>'+xp()+' XP</b>','score','aria-label="经验值 '+xp()+' XP，查看成就"')+'<i></i>'+btn('sound',icon(s.sound?'sound':'silent'),'plain','aria-label="'+(s.sound?'关闭音效':'开启音效')+'" title="音效"')+btn('settings',icon('settings'),'plain','aria-label="设置与存档" title="设置与存档"')+'</div>'
+ '<div class="account"><a class="switcher" href="'+switchUrl+'">'+(isRust?'Solana':'Rust')+' ⇄</a>'+btn('awards',tile('gem')+'<b>'+xp()+' XP</b>','score','aria-label="经验值 '+xp()+' XP，查看成就"')+'<i></i>'+btn('sound',icon(s.sound?'sound':'silent'),'plain','aria-label="'+(s.sound?'关闭音效':'开启音效')+'" title="音效"')+btn('settings',icon('settings'),'plain','aria-label="设置与存档" title="设置与存档"')+'</div>'
 }
-function bg(w){return 'url(assets/sky'+(w+1)+'.png)'}
+function bg(w){if(isRust&&w%2)return 'url(../assets/sky'+((w+1)/2)+'.png)';return 'url(assets/sky'+(w+1)+'.png)'}
 function mapView(i,scroll=true){
  mode='map';run=null;reviewing=false;selected=i;world=Math.floor(i/4);header()
- document.title=chapters[world]+' · Solana Quest'
+ document.title=chapters[world]+' · '+nameOfCourse+' Quest'
  let cnt=Math.min(4,Math.max(0,s.stars.length-world*4))
  app.innerHTML=`<section class="world">
  <div class="horizon"><div class="islands" style="background-image:${bg(world)}">
@@ -47,8 +50,8 @@ function mapView(i,scroll=true){
  <div class="chapter"><div class="eyebrow"><span>CHAPTER ${pad(world+1)}</span></div>
  <h1>${chapters[world]}</h1><div class="sub">${subjects[world]}<span></span>${cnt} / 4 关</div></div>
  <div class="pager">${btn('prevWorld',icon('left'),'','aria-label="上一章" '+(!world?'disabled':''))}
- ${chapters.map((c,j)=>btn('world:'+j,'<i></i>',j===world?'on':'','aria-label="第 '+(j+1)+' 章 '+c+'" title="'+c+'"')).join('')}
- ${btn('nextWorld',icon('right'),'','aria-label="下一章" '+(world===3?'disabled':''))}</div>
+ ${chapters.map((c,j)=>btn('world:'+j,'<i></i>',j===world?'on':'','data-page="'+pad(j+1)+'" aria-label="第 '+(j+1)+' 章 '+c+'" title="'+c+'"')).join('')}
+ ${btn('nextWorld',icon('right'),'','aria-label="下一章" '+(world===chapters.length-1?'disabled':''))}</div>
  <div class="mobilePick">${btn('prevNode',icon('left'),'','aria-label="上一关位置"')}<span></span>${btn('nextNode',icon('right'),'','aria-label="下一关位置"')}</div>
  <div id="mission" class="frame"></div>
  </section>`
@@ -69,7 +72,7 @@ function select(i,scroll=true){
  ${locked?btn('locked:'+i,tile('lock')+'查看关卡','cta muted'):btn('enter:'+i,(done?'再次挑战':playing?'继续挑战':'开始挑战')+'<span class="play"></span>','cta')}`
  $('.mobilePick span').textContent='第 '+pad(i+1)+' 关'
  $('[data-action=prevNode]').disabled=i===0
- $('[data-action=nextNode]').disabled=i===15
+ $('[data-action=nextNode]').disabled=i===total-1
  if(scroll)centerNode(false)
 }
 function centerNode(smooth){
@@ -77,7 +80,7 @@ function centerNode(smooth){
  if(node&&x)x.scrollTo({left:node.offsetLeft-x.clientWidth/2,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'})
 }
 function moveTo(i){
- if(i<0||i>15)return
+ if(i<0||i>=total)return
  if(Math.floor(i/4)===world){select(i,false);centerNode(true)}else mapView(i)
 }
 function modal(title,content,cls=''){
@@ -87,7 +90,7 @@ function modal(title,content,cls=''){
  dialog.scrollTop=0
 }
 function manual(){
- modal('关卡手册','<p class="intro">已通关 '+s.stars.length+' / 16　·　可随时翻阅讲义，挑战按顺序解锁。</p>'+chapters.map((t,j)=>`<div class="groupTitle"><b>${pad(j+1)}</b> ${t} <small>${subjects[j]}</small></div>
+ modal('关卡手册','<p class="intro">已通关 '+s.stars.length+' / '+total+'　·　可随时翻阅讲义，挑战按顺序解锁。</p>'+chapters.map((t,j)=>`<div class="groupTitle"><b>${pad(j+1)}</b> ${t} <small>${subjects[j]}</small></div>
  ${course.slice(j*4,j*4+4).map((d,x)=>{
  const i=j*4+x;return '<div class="entry">'+btn('enter:'+i,'<span>'+pad(i+1)+'</span>'+d.title+(boss(i)?'<small>BOSS</small>':'')+'<i></i>'+(i===s.stars.length?'挑战 '+icon('right',15):s.stars[i]?stars(s.stars[i]):tile('lock')),'','aria-label="第 '+(i+1)+' 关 '+d.title+'"')+'<a href="'+html(i)+'" target="_blank">讲义 '+icon('ext',14)+'</a></div>'
  }).join('')}`).join(''),'library')
@@ -98,16 +101,16 @@ function locked(i){
 }
 function awards(){
  const n=s.stars.length
- modal('冒险成就','<div class="stats">'+tile('hero')+'<div><b>LV. '+pad(1+Math.floor(xp()/400))+'</b><h3>'+(n===16?'全境征服者':n<4?'空岛新手':medals[Math.floor(n/4)-1])+'</h3></div><div>'+xp()+' XP<br>'+n+' / 16 关</div></div><div class="track"><i style="width:'+100*n/16+'%"></i></div><p>收集星星 '+s.stars.reduce((a,b)=>a+b,0)+' / 48　·　首次通关获得经验，再次挑战可提升星级。</p>'+
+ modal('冒险成就','<div class="stats">'+tile('hero')+'<div><b>LV. '+pad(1+Math.floor(xp()/400))+'</b><h3>'+(n===total?'全境征服者':n<4?'空岛新手':medals[Math.floor(n/4)-1])+'</h3></div><div>'+xp()+' XP<br>'+n+' / '+total+' 关</div></div><div class="track"><i style="width:'+100*n/total+'%"></i></div><p>收集星星 '+s.stars.reduce((a,b)=>a+b,0)+' / '+(3*total)+'　·　首次通关获得经验，再次挑战可提升星级。</p>'+
  '<div class="medals">'+medals.map((m,j)=>'<div class="'+(n>=4*j+4?'earned':'')+'">'+mob(j*4+3)+'<b>'+m+'</b><small>'+(n>=4*j+4?'已获得':'通关第 '+(j+1)+' 章')+'</small></div>').join('')+'</div>'+
- (n===16?btn('certificate','查看通关证书','primary full'):'')+
+ (n===total?btn('certificate','查看通关证书','primary full'):'')+
  '<h3>错题回访 <small>'+s.errors.length+' 关</small></h3><p>'+(s.errors.length?'重新挑战并拿到三星，就能移出此列表。':'还没有需要复习的关卡。')+'</p><div class="revisit">'+s.errors.map(i=>btn('enter:'+i,pad(i+1)+' '+course[i].title,'secondary')).join('')+'</div>')
 }
 function settings(){
- modal('设置与存档','<div class="prefs"><h3>游戏音效</h3>'+btn('sound',(s.sound?'已开启':'已关闭')+icon(s.sound?'sound':'silent'),'secondary')+'</div><h3>学习进度 · '+s.stars.length+' / 16</h3><p>'+(memory?'当前窗口无法保存进度，离开前请导出。':'进度保存在当前浏览器。更换浏览器、移动文件或清除缓存前，请先导出存档。')+'</p><div class="actions">'+btn('export','导出存档','secondary')+btn('import','导入存档','secondary')+'</div><h3>玩法</h3><p>读懂知识点，完成练习，再回答问题击败怪物。每场战斗有三颗心，耗尽可以重试。全关无失误得三星，失误一次得两星，其余得一星。每章首领奖励 200 XP。</p><h3>关于课程</h3><p>依据 <a target="_blank" href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn">Solana 2026 中文训练营</a> 的 16 节课编排。全程为离线模拟，不连接钱包，不执行链上操作。</p><div class="links"><a target="_blank" href="assets/COURSE-LICENSE.txt">MIT 许可</a><a target="_blank" href="assets/Fusion-OFL.txt">Fusion Pixel</a><a target="_blank" href="assets/Press-OFL.txt">Press Start 2P</a></div>'+btn('reset','清除本地进度','danger'))
+ modal('设置与存档','<div class="prefs"><h3>游戏音效</h3>'+btn('sound',(s.sound?'已开启':'已关闭')+icon(s.sound?'sound':'silent'),'secondary')+'</div><h3>学习进度 · '+s.stars.length+' / '+total+'</h3><p>'+(memory?'当前窗口无法保存进度，离开前请导出。':'进度保存在当前浏览器。更换浏览器、移动文件或清除缓存前，请先导出存档。')+'</p><div class="actions">'+btn('export','导出存档','secondary')+btn('import','导入存档','secondary')+'</div><h3>玩法</h3><p>读懂知识点，完成练习，再回答问题击败怪物。每场战斗有三颗心，耗尽可以重试。全关无失误得三星，失误一次得两星，其余得一星。每章首领奖励 200 XP。</p><h3>关于课程</h3><p>'+(isRust?'参考 <a href="https://doc.rust-lang.org/book/" target="_blank">The Rust Book</a>、<a href="https://github.com/rust-lang/rustlings" target="_blank">Rustlings</a>、<a href="https://course.rs/" target="_blank">Rust 语言圣经</a> 与 <a href="https://google.github.io/comprehensive-rust/" target="_blank">Comprehensive Rust</a>。练习离线展示构建时用 rustc 验证的结果。</p><div class="links"><a href="minigrep.rs" download>实战源码</a><a href="../assets/Fusion-OFL.txt">Fusion Pixel</a><a href="../assets/Press-OFL.txt">Press Start 2P</a></div>':'依据 <a target="_blank" href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn">Solana 2026 中文训练营</a> 的 16 节课编排。全程为离线模拟，不连接钱包，不执行链上操作。</p><div class="links"><a target="_blank" href="assets/COURSE-LICENSE.txt">MIT 许可</a><a target="_blank" href="assets/Fusion-OFL.txt">Fusion Pixel</a><a target="_blank" href="assets/Press-OFL.txt">Press Start 2P</a></div>')+btn('reset','清除本地进度','danger'))
 }
 function certificate(){
- modal('全境通关','<div class="cert">'+tile('cup')+'<div>SOLANA QUEST</div><h2>星穹开发者</h2><p>已完成中文训练营主题的 16 关模拟学习与 4 场首领挑战。</p><strong>'+xp()+' XP　·　'+s.stars.reduce((a,b)=>a+b,0)+' / 48 ★</strong><small>个人学习记录 · 非官方认证</small></div><div class="actions">'+btn('print','打印或保存 PDF','primary')+btn('home','回到地图','secondary')+'</div>','diploma')
+ modal('全境通关','<div class="cert">'+tile('cup')+'<div>'+nameOfCourse.toUpperCase()+' QUEST</div><h2>'+medals.at(-1)+'</h2><p>已完成 '+total+' 关学习与 '+chapters.length+' 场首领挑战。</p><strong>'+xp()+' XP　·　'+s.stars.reduce((a,b)=>a+b,0)+' / '+(3*total)+' ★</strong><small>个人学习记录 · 非官方认证</small></div><div class="actions">'+btn('print','打印或保存 PDF','primary')+btn('home','回到地图','secondary')+'</div>','diploma')
 }
 function start(i){
  if(!course[i])return home()
@@ -139,19 +142,19 @@ function route(){
 function renderStage(top=true){
  header()
  const {i,step}=run,d=course[i]
- document.title=pad(i+1)+' '+d.title+' · Solana Quest'
+ document.title=pad(i+1)+' '+d.title+' · '+nameOfCourse+' Quest'
  app.innerHTML=`<section class="stage" style="--bg:${bg(world)}"><div class="stageWrap">
  <div class="trail">${btn('home',icon('back',18)+'冒险地图')}<span>/</span>第 ${world+1} 章　${chapters[world]}<i></i><a target="_blank" href="${html(i)}">${icon('book',16)}独立讲义</a></div>
  <div class="stageHead"><div class="kicker">${boss(i)?'BOSS':'LEVEL'} ${pad(i+1)}</div><h1>${d.title}</h1><div class="tabs">${['学习','练习',boss(i)?'首领战':'战斗'].map((t,j)=>btn('step:'+j,'<span>'+(step>j?'✓':j+1)+'</span>'+t,j===step?'active':'',j>step?'disabled':'')).join('')}</div></div>
  <div class="arena frame" id="arena">${step===0?lesson(d):step===1?lab(d):fight(d)}</div>
- <footer>离线模拟　·　无需钱包<a target="_blank" rel="noopener" href="${source+d.folder}">训练营原课 ${icon('ext',14)}</a></footer>
+ <footer>${isRust?'Rust 2024　·　离线推演':'离线模拟　·　无需钱包'}<a target="_blank" rel="noopener" href="${source+d.folder}">${isRust?'The Rust Book':'训练营原课'} ${icon('ext',14)}</a></footer>
  </div></section>`
  if(top)window.scrollTo(0,0)
 }
 function lesson(d){
  return `<div class="lesson"><div class="notes"><div class="label">本关任务</div><h2>${d.desc}</h2>${d.notes.map(([name,p],j)=>'<h3><small>0'+(j+1)+'</small>'+name+'</h3><p>'+p+'</p>').join('')}</div>
  <aside><div class="creature"><div>${mob(run.i)}</div><div><small>${boss(run.i)?'章节首领':'守关怪物'}</small><h3>${d.monster}</h3></div></div>
- <div class="example"><div class="label">实例推演</div><pre>${esc(d.code)}</pre></div>
+ ${isRust?'':'<div class="example"><div class="label">实例推演</div><pre>'+esc(d.code)+'</pre></div>'}
  ${experiment(run.i)}
  ${btn('nextStep','开始练习 '+icon('next'),'primary full')}</aside></div>`
 }
@@ -160,11 +163,11 @@ function lab(d){
  if(!labOptions.length)labOptions=type==='number'?[]:shuffle(type==='multi'?solution.flat():type==='order'?solution:solution.slice(1))
  if(type==='order'&&labOptions.join('')===solution.join(''))labOptions.reverse()
  let content=''
- if(type==='fill')content='<pre class="snippet">'+esc(solution[0]).replace('____','<mark>'+(pick.length?labOptions[pick[0]]:'____')+'</mark>')+'</pre>'
+ if(type==='fill')content='<pre class="snippet">'+esc(solution[0]).replace('____','<mark>'+esc(done?solution[1]:pick.length?labOptions[pick[0]]:'____')+'</mark>')+'</pre>'
  if(type==='number')content='<form id="math"><input aria-label="填写数字" inputmode="numeric" type="text" autocomplete="off" maxlength="14" placeholder="输入计算结果" value="'+(done?solution:'')+'" '+(done?'readonly':'')+'></form>'
  if(type==='order')content='<div class="slots">'+solution.map((t,j)=>'<div class="'+(j<pick.length||done?'filled':'')+'"><span>'+pad(j+1)+'</span>'+(done?t:pick[j]!=null?labOptions[pick[j]]:'等待选择')+'</div>').join('')+'</div>'
  if(type!=='number'&&!done)content+='<div class="options '+type+'">'+labOptions.map((a,k)=>btn('pick:'+k,'<i>'+(pick.includes(k)?'✓':type==='order'?'+':String.fromCharCode(65+k))+'</i>'+esc(a),pick.includes(k)?'picked':'','aria-pressed="'+pick.includes(k)+'"')).join('')+'</div>'
- if(done&&['multi','fill'].includes(type))content+='<p class="answers">'+(type==='multi'?solution[0].join('　/　'):solution[1])+'</p>'
+ if(done&&['multi','fill'].includes(type))content+='<p class="answers">'+(type==='multi'?solution[0].join('　/　'):esc(solution[1]))+'</p>'
  return `<div class="exercise"><div class="label">${({multi:'多选题',number:'数值推演',fill:'代码填空',order:'步骤排序'})[type]}　·　${done?'已完成':'动手练习'}</div><h2>${prompt}</h2>${content}
  <div id="feedback" aria-live="polite">${done?feedback(true,why):''}</div>
  <div class="control">${done?btn('retryLab','重新练习','secondary')+btn('nextStep','进入战斗 '+icon('next'),'primary'):btn('hint',icon('hint',16)+'提示','subtle')+(type==='number'?'':btn('clear','重选','subtle'))+'<i></i>'+btn('submit','检查答案 '+icon('next',17),'primary')}</div></div>`
@@ -194,7 +197,7 @@ function fight(d){
  <div class="rival"><b>${d.monster}</b><div class="hp">${qs.map((t,k)=>'<i class="'+(k<left?'red':'')+'"></i>').join('')}</div></div>
  ${tile('hero','actor '+(chosen>=0&&!right?'shake':''))}<div class="vs">VS</div>${mob(i,'actor '+(right?'shake':'')+(end?' down':''))}</div>
  <div class="duel"><div class="label">${boss(i)?'首领战':'关卡战斗'}　·　第 ${q+1} / ${qs.length} 回合</div>
- <h2>${round[0]}</h2>
+ <h2>${round[0]}</h2>${q===1&&d.testCode?'<pre class="rust-test">'+esc(d.testCode)+'</pre>':''}
  <div class="options">${fightOptions.map((str,k)=>btn('answer:'+k,'<i>'+String.fromCharCode(65+k)+'</i>'+str,(chosen===k?(right?'good':'bad'):'')+(chosen>=0&&str===round[1]?' good':''),chosen>=0?'disabled':'')).join('')}</div>
  <div aria-live="polite">${chosen<0?'':feedback(right,round[4])}</div>
  <div class="control">${btn('notes',icon('book',16)+'回顾知识','subtle')}<i></i>
@@ -211,11 +214,11 @@ function victory(){
  if(!reviewing)s.run=null
  save();tone('win');mode='won';header()
  $('#arena').innerHTML=`<div class="clear"><div class="victory">${stars(starsWon)}</div>
- <h2>${i===15?'全境通关！':boss(i)?'首领已击败！':'关卡通过！'}</h2>
+ <h2>${i===total-1?'全境通关！':boss(i)?'首领已击败！':'关卡通过！'}</h2>
  <p>${d.monster} 已被击败　·　<b>${first?'+'+reward(i)+' XP':'最佳 '+s.stars[i]+' 星'}</b></p>
  ${boss(i)?'<p class="badge">获得称号　'+medals[world]+'</p>':''}
- <div class="project"><div class="label">课后实战 · 选做</div><p>${d.project}</p><a target="_blank" href="${source+d.folder}">查看原项目 ${icon('ext',14)}</a></div>
- <div class="actions">${btn('home','冒险地图','secondary')}${btn('enter:'+i,'再战一次','secondary')}${i===15?btn('certificate','通关证书','primary'):btn('enter:'+(i+1),(boss(i)?'下一章':'下一关')+icon('next',17),'primary')}</div></div>`
+ <div class="project"><div class="label">课后实战 · 选做</div><p>${d.project}</p>${isRust&&i===total-1?'<a href="minigrep.rs" download>下载 minigrep.rs ↓</a>　':''}<a target="_blank" href="${source+d.folder}">${isRust?'阅读对应章节':'查看原项目'} ${icon('ext',14)}</a></div>
+ <div class="actions">${btn('home','冒险地图','secondary')}${btn('enter:'+i,'再战一次','secondary')}${i===total-1?btn('certificate','通关证书','primary'):btn('enter:'+(i+1),(boss(i)?'下一章':'下一关')+icon('next',17),'primary')}</div></div>`
  $('.tabs').replaceChildren();window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)
@@ -245,7 +248,7 @@ document.addEventListener('click',e=>{
  case 'print':window.print();return
  case 'close':return dialog.close()
  case 'export':{
- const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));l.download='Solana-Quest-'+s.stars.length+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),3000);return}
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));l.download=nameOfCourse+'-Quest-'+s.stars.length+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),3000);return}
  case 'import':return $('#upload').click()
  case 'reset':return modal('清除学习进度？','<p>星级、成就和未完成的挑战将被清除。可以先返回设置导出存档。</p><div class="actions">'+btn('settings','返回','secondary')+btn('wipe','确认清除','primary')+'</div>')
  case 'wipe':case 'restore':s=a==='wipe'?fresh():backup;dialog.close();save();return home()

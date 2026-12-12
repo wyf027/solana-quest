@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 05 关 · 所有权与移动 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 02 · LEVEL 05</div>
+<h1>所有权与移动</h1><p class="intro">观察一张船票转交后，谁还可以使用它。</p><h3><small>01</small>核心概念</h3><p>String 管理一块字符串存储。把它按值赋给另一个变量时，所有权通常移动到新名字。原绑定不能再读，拥有者离开作用域后会释放资源。</p><h3><small>02</small>实现细节</h3><p>先对比移动、clone 和共享引用。clone 为 String 复制一份独立内容，借用只允许临时访问。E0382 表示使用了已移动的值。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let a = String::from(&quot;船票&quot;);
+    let b = a.clone();
+    println!(&quot;{a} {b}&quot;);
+}</pre><div data-standalone="4"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「船票 船」。</p><pre>let a = String::from(&quot;船票&quot;);
+let b = ____;
+println!(&quot;{a} {b}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>&amp;a[..3]</pre><p>克隆保留原值。直接移动后打印 a 会触发 E0382。借用前三个字节则得到首个汉字。</p></details>
+<h3>自测</h3><details><summary>let b = a 之后只读取 b，谁拥有 String？</summary><p>b。移动转移所有权，旧绑定不可再读。</p></details><h3>课后实战</h3><p>分别用移动、借用和克隆把船票交给检票函数。画出每种方案返回后的可用变量。</p>
+<a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-04.html">← 上一讲</a><a class="primary" href="index.html#level/05">挑战第 05 关</a><a href="level-06.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

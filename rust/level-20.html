@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 20 关 · 闭包捕获 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky5.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 05 · LEVEL 20</div>
+<h1>闭包捕获</h1><p class="intro">追踪一个记住外部状态的函数。</p><h3><small>01</small>核心概念</h3><p>闭包用竖线声明参数，可从周围环境捕获变量。捕获方式取决于内部如何使用这些值。这里的闭包会对外部计数器做可变借用。</p><h3><small>02</small>实现细节</h3><p>Fn 支持共享调用，FnMut 允许改变捕获状态，FnOnce 允许消耗捕获值。move 决定如何取得捕获值，不单独决定能调用几次。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let mut n = 1;
+    let mut add = |x| { n += x; };
+    add(2);
+    add(1);
+    println!(&quot;{n}&quot;);
+}</pre><div data-standalone="19"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「12」。</p><pre>let mut n = 1;
+let mut add = |x| { n += x; };
+add(2);
+add(____);
+println!(&quot;{n}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>9</pre><p>闭包修改外部的同一个值。第一次调用后 n 为 3，第二次继续累加。</p></details>
+<h3>自测</h3><details><summary>为什么这里使用 let mut add？</summary><p>调用要可变访问闭包环境。这个闭包要修改捕获的 n，调用需要可变访问。</p></details><details><summary>生命周期标注能让局部 String 离开作用域后继续存在吗？</summary><p>不能。标注描述约束，不延长实际存储。</p></details><details><summary>函数需要多次调用会改变捕获状态的闭包，用哪种约束？</summary><p>FnMut。FnMut 支持通过可变访问反复调用。</p></details><h3>课后实战</h3><p>实现带初始值的累计器闭包。调用两次，写出借用何时结束。</p>
+<a href="https://doc.rust-lang.org/book/ch13-01-closures.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-19.html">← 上一讲</a><a class="primary" href="index.html#level/20">挑战第 20 关</a><a href="level-21.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

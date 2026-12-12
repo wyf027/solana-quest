@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 02 关 · 变量与遮蔽 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 01 · LEVEL 02</div>
+<h1>变量与遮蔽</h1><p class="intro">比较重新赋值和给旧名字绑定新值。</p><h3><small>01</small>核心概念</h3><p>let 默认创建不可变绑定。想让同一格库存反复改变，用 let mut。赋值时仍需满足原来的类型。</p><h3><small>02</small>实现细节</h3><p>再次使用 let 声明同名变量叫遮蔽，新值可以换类型。右侧先读取外层的值，离开内层作用域后外层名字恢复可见。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let mut n = 3;
+    n += 2;
+    let n = n;
+    println!(&quot;{n}&quot;);
+}</pre><div data-standalone="1"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「true」。</p><pre>let mut n = 3;
+n += 2;
+let n = ____;
+println!(&quot;{n}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>n &gt; 4</pre><p>加法赋值后 n 等于 5。新绑定可继续用整数，也可以保存比较产生的布尔值。</p></details>
+<h3>自测</h3><details><summary>哪种写法允许把同名数字变成布尔值？</summary><p>let n = n &gt; 0;。遮蔽引入新绑定。可变的整数绑定仍然是整数。</p></details><h3>课后实战</h3><p>在内层花括号中遮蔽 n，分别输出进入前、作用域内和离开后的值。</p>
+<a href="https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-01.html">← 上一讲</a><a class="primary" href="index.html#level/02">挑战第 02 关</a><a href="level-03.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

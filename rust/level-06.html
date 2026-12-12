@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 06 关 · Copy 与 Clone | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 02 · LEVEL 06</div>
+<h1>Copy 与 Clone</h1><p class="intro">判断给整数和字符串重新命名会发生什么。</p><h3><small>01</small>核心概念</h3><p>i32 等实现 Copy 的类型做按值赋值时会复制，原值仍可使用。String 没有实现 Copy。一个元组的所有元素都实现 Copy 时，元组才可以 Copy。</p><h3><small>02</small>实现细节</h3><p>Clone 是显式复制接口，具体代价取决于类型。对 String 调用 clone 可独立修改内容。对整数修改副本不会改变原数。</p>
+<h3>实例推演</h3><pre>fn main() {
+    let coins: i32 = 6;
+    let mut bag = coins;
+    bag += 1;
+    println!(&quot;{coins} / {bag}&quot;);
+}</pre><div data-standalone="5"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「6 / 7」。</p><pre>let coins: i32 = 6;
+let mut bag = coins;
+bag += ____;
+println!(&quot;{coins} / {bag}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>1</pre><p>coins 复制给 bag 后保持为 6，第二个数字才会随累加表达式变化。</p></details>
+<h3>自测</h3><details><summary>哪组值能在按值赋给另一个变量后继续直接使用？</summary><p>(i32, bool)。元组要逐项满足 Copy 条件。</p></details><h3>课后实战</h3><p>把 coins 替换成 String，先观察错误，再改成 clone 并追加新字符。</p>
+<a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-05.html">← 上一讲</a><a class="primary" href="index.html#level/06">挑战第 06 关</a><a href="level-07.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

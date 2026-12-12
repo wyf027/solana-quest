@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 22 关 · 测试与断言 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(../assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 06 · LEVEL 22</div>
+<h1>测试与断言</h1><p class="intro">用边界样例验证通过条件。</p><h3><small>01</small>核心概念</h3><p>assert_eq! 检查两个值是否相等，失败时报告差异。写测试时先明确需求给出的预期值，避免复制被测函数内部逻辑来生成答案。</p><h3><small>02</small>实现细节</h3><p>在函数上加 #[test]，通过 cargo test 运行。这里直接调用断言展示结果。阈值为 10 时，9、10、11 能分别覆盖边界两侧和边界本身。</p>
+<h3>实例推演</h3><pre>fn main() {
+    fn pass(n: u8) -&gt; bool { n &gt;= 10 }
+    let score = 10;
+    assert_eq!(pass(score), true);
+    println!(&quot;通过 {score}&quot;);
+}</pre><div data-standalone="21"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「通过 10」。</p><pre>fn pass(n: u8) -&gt; bool { n &gt;= 10 }
+let score = ____;
+assert_eq!(pass(score), true);
+println!(&quot;通过 {score}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>10</pre><p>9 没有达到阈值 10，断言会在打印前失败。10 正好是通过的下边界。</p></details>
+<h3>自测</h3><details><summary>自动发现 #[test] 并执行的命令是什么？</summary><p>cargo test。test 构建并执行测试，fmt 负责格式化。</p></details><h3>课后实战</h3><p>把 pass 放进 src/lib.rs，写三个单元测试。故意把 &gt;= 换成 &gt;，确认一条测试会失败。</p>
+<a href="https://doc.rust-lang.org/book/ch11-01-writing-tests.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-21.html">← 上一讲</a><a class="primary" href="index.html#level/22">挑战第 22 关</a><a href="level-23.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

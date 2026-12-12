@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 12 关 · Result 与问号 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 03 · LEVEL 12</div>
+<h1>Result 与问号</h1><p class="intro">把输入解析失败交给调用者处理。</p><h3><small>01</small>核心概念</h3><p>Result&lt;T,E&gt; 用 Ok 保存成功值，用 Err 携带错误。parse::&lt;i32&gt;() 把字符串转为有符号整数，空文本或字母会产生解析错误。</p><h3><small>02</small>实现细节</h3><p>问号在 Ok 时取出值，在 Err 时提前返回兼容的错误。这里 map_err 先把错误转换成简短标签，只有成功才会乘二。</p>
+<h3>实例推演</h3><pre>fn main() {
+    fn price(s: &amp;str) -&gt; Result&lt;i32, &amp;&#x27;static str&gt; {
+        let n = s.parse::&lt;i32&gt;().map_err(|_| &quot;输入错误&quot;)?;
+        Ok(n * 2)
+    }
+    println!(&quot;{:?}&quot;, price(&quot;3&quot;));
+}</pre><div data-standalone="11"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「Ok(6)」。</p><pre>fn price(s: &amp;str) -&gt; Result&lt;i32, &amp;&#x27;static str&gt; {
+    let n = s.parse::&lt;i32&gt;().map_err(|_| &quot;输入错误&quot;)?;
+    Ok(n * 2)
+}
+println!(&quot;{:?}&quot;, price(&quot;____&quot;));</pre>
+<details><summary>查看填空与推导</summary><pre>3</pre><p>字符串先解析为整数，成功就翻倍，解析失败由问号提前返回错误。</p></details>
+<h3>自测</h3><details><summary>问号遇到 Err 后，乘二的表达式会执行吗？</summary><p>不会，函数提前返回。问号传播失败，剩下的成功路径不运行。</p></details><details><summary>只想记录物品是否存在，用什么类型？</summary><p>Option。不需要区分错误原因时，None 可以直接表示缺失。</p></details><details><summary>读文件失败时要保留具体原因，用什么？</summary><p>Result。错误分支可以携带具体的 I/O 错误。</p></details><h3>课后实战</h3><p>实现解析库存的函数，区分非数字与超限错误。让调用者自行决定要不要重试。</p>
+<a href="https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-11.html">← 上一讲</a><a class="primary" href="index.html#level/12">挑战第 12 关</a><a href="level-13.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>

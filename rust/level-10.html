@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-course="rust">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 10 关 · 枚举与匹配 | Rust Quest</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body class="handbook" style="--bg:url(assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame"><div class="kicker">CHAPTER 03 · LEVEL 10</div>
+<h1>枚举与匹配</h1><p class="intro">用互斥的状态描述一扇闸门。</p><h3><small>01</small>核心概念</h3><p>enum 列出有限的变体。Open 可以携带通行额度，Closed 不需要虚构一个数字。一个值在同一时刻只属于一种变体。</p><h3><small>02</small>实现细节</h3><p>match 从上到下选择首个匹配分支，要求覆盖所有可能。模式可解包变体，守卫 if 可加条件。两个分支可能都能匹配时要先放更具体的。</p>
+<h3>实例推演</h3><pre>fn main() {
+    enum Gate { Closed, Open(u8) }
+    let g = Gate::Closed;
+    let s = match g {
+        Gate::Closed =&gt; &quot;关闭&quot;,
+        Gate::Open(0) =&gt; &quot;满员&quot;,
+        Gate::Open(_) =&gt; &quot;通行&quot;,
+    };
+    println!(&quot;{s}&quot;);
+}</pre><div data-standalone="9"></div>
+<h3>补全代码</h3><p>补全代码，让它输出「满员」。</p><pre>enum Gate { Closed, Open(u8) }
+let g = Gate::____;
+let s = match g {
+    Gate::Closed =&gt; &quot;关闭&quot;,
+    Gate::Open(0) =&gt; &quot;满员&quot;,
+    Gate::Open(_) =&gt; &quot;通行&quot;,
+};
+println!(&quot;{s}&quot;);</pre>
+<details><summary>查看填空与推导</summary><pre>Open(0)</pre><p>匹配从上到下进行，零个空位先由 Open(0) 捕获，其余 Open 才进入通行分支。</p></details>
+<h3>自测</h3><details><summary>match 漏了 Closed 且没有兜底会怎样？</summary><p>编译失败。编译器要求穷尽所有可能的状态。</p></details><h3>课后实战</h3><p>新增维修状态，观察编译器指出的遗漏分支，再补全提示。</p>
+<a href="https://doc.rust-lang.org/book/ch06-02-match.html" target="_blank" rel="noopener">阅读 The Rust Book 对应章节 ↗</a>
+</article><div class="bar bottom"><a href="level-09.html">← 上一讲</a><a class="primary" href="index.html#level/10">挑战第 10 关</a><a href="level-11.html">下一讲 →</a></div>
+<script src="course.js"></script><script src="experiments.js"></script></body></html>
