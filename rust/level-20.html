@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 20 关 · 闭包捕获 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(assets/sky5.png)">
+<body class="handbook" data-chapter="5">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 05 · LEVEL 20</div>
 <h1>闭包捕获</h1><p class="intro">追踪一个记住外部状态的函数。</p><h3><small>01</small>核心概念</h3><p>闭包用竖线声明参数，可从周围环境捕获变量。捕获方式取决于内部如何使用这些值。这里的闭包会对外部计数器做可变借用。</p><h3><small>02</small>实现细节</h3><p>Fn 支持共享调用，FnMut 允许改变捕获状态，FnOnce 允许消耗捕获值。move 决定如何取得捕获值，不单独决定能调用几次。</p>

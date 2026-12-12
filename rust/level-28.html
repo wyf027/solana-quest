@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 28 关 · 唤醒 Future | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(assets/sky7.png)">
+<body class="handbook" data-chapter="7">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 07 · LEVEL 28</div>
 <h1>唤醒 Future</h1><p class="intro">推动一个异步任务直到拿到结果。</p><h3><small>01</small>核心概念</h3><p>async 块产生 Future。创建它时不会执行块体。执行器轮询 Future，得到 Ready 表示完成，得到 Pending 则需要等待唤醒。await 允许外围任务在等待期间让出执行权。</p><h3><small>02</small>实现细节</h3><p>本例用 pin! 固定 Future，再手工轮询一次。内层任务立刻就绪，因此可用空唤醒器。真实的网络或定时器任务需要能响应唤醒的执行器。</p>

@@ -38,7 +38,10 @@ function header(){
  '<nav>'+[['home','冒险地图','map'],['list','关卡手册','scroll'],['awards','成就','cup']].map(([a,name,p])=>btn(a,tile(p)+'<span>'+name+'</span>',a==='home'&&mode==='map'?'active':'','aria-label="'+name+'"')).join('')+'</nav>'+
  '<div class="account"><a class="switcher" href="'+switchUrl+'">'+(isRust?'Solana':'Rust')+' ⇄</a>'+btn('awards',tile('gem')+'<b>'+xp()+' XP</b>','score','aria-label="经验值 '+xp()+' XP，查看成就"')+'<i></i>'+btn('sound',icon(s.sound?'sound':'silent'),'plain','aria-label="'+(s.sound?'关闭音效':'开启音效')+'" title="音效"')+btn('settings',icon('settings'),'plain','aria-label="设置与存档" title="设置与存档"')+'</div>'
 }
-function bg(w){if(isRust&&w%2)return 'url(../assets/sky'+((w+1)/2)+'.png)';return 'url(assets/sky'+(w+1)+'.png)'}
+function bg(w){
+ const image=isRust&&w%2 ? '../assets/sky'+((w+1)/2)+'.png' : 'assets/sky'+(w+1)+'.png'
+ return 'url('+new URL(image,document.baseURI).href.replaceAll('(', '%28').replaceAll(')', '%29')+')'
+}
 function mapView(i,scroll=true){
  mode='map';run=null;reviewing=false;selected=i;world=Math.floor(i/4);header()
  document.title=chapters[world]+' · '+nameOfCourse+' Quest'

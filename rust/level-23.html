@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 23 关 · Box 与递归 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(../assets/sky3.png)">
+<body class="handbook" data-chapter="6">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 06 · LEVEL 23</div>
 <h1>Box 与递归</h1><p class="intro">用固定大小的指针连接任意长度的节点。</p><h3><small>01</small>核心概念</h3><p>若节点直接包含另一个同类型节点，编译器会不断展开而无法确定大小。Box&lt;T&gt; 间接拥有一个值，让递归结构的每一层大小可计算。</p><h3><small>02</small>实现细节</h3><p>解引用读取具体内容。递归终点要有独立的空状态。这里用 End 结束链表，访问每个节点时给总长度加一。</p>

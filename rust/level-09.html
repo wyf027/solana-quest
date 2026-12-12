@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 09 关 · 结构体与方法 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(assets/sky3.png)">
+<body class="handbook" data-chapter="3">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 03 · LEVEL 09</div>
 <h1>结构体与方法</h1><p class="intro">封装矿车载重，用方法控制它能装多少。</p><h3><small>01</small>核心概念</h3><p>struct 把有名字的字段组成一个类型。impl 为这个类型定义方法。通过点号调用时，接收者会作为 self 传入。</p><h3><small>02</small>实现细节</h3><p>&amp;self 可以读取，&amp;mut self 可以修改，self 按值接收对象。这里的装载操作需要可变借用，超过容量时限制在 10。</p>

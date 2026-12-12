@@ -110,7 +110,6 @@ for i, row in enumerate(records):
                 project=escape(row[7]), folder=slug + '.html')
     course.append(item)
     num, chapter = f'{i+1:02}', i//4 + 1
-    bg = f'assets/sky{chapter}.png' if chapter % 2 else f'../assets/sky{chapter//2}.png'
     prev = f'<a href="level-{i:02}.html">← 上一讲</a>' if i else '<span></span>'
     nxt = f'<a href="level-{i+2:02}.html">下一讲 →</a>' if i+1 < len(records) else '<a href="minigrep.rs" download>下载源码</a>'
     tips = ''.join(f'<h3><small>0{k}</small>{h}</h3><p>{t}</p>' for k,(h,t) in enumerate(notes,1))
@@ -120,7 +119,7 @@ for i, row in enumerate(records):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 {num} 关 · {title} | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url({bg})">
+<body class="handbook" data-chapter="{chapter}">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER {chapter:02} · LEVEL {num}</div>
 <h1>{title}</h1><p class="intro">{item['desc']}</p>{tips}

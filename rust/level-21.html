@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 21 关 · 迭代器管道 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(../assets/sky3.png)">
+<body class="handbook" data-chapter="6">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 06 · LEVEL 21</div>
 <h1>迭代器管道</h1><p class="intro">把库存筛选、转换与汇总连接起来。</p><h3><small>01</small>核心概念</h3><p>迭代器通过 next 逐个产生元素。iter 借用元素，iter_mut 借出可变引用，按值对 Vec 调用 into_iter 会取得其中的元素。</p><h3><small>02</small>实现细节</h3><p>filter 和 map 按需工作，sum、collect 等消费者才会推进管道。本例从整数范围取值，筛选后翻倍再求和。</p>

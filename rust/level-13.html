@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 13 关 · 模块与可见性 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(../assets/sky2.png)">
+<body class="handbook" data-chapter="4">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 04 · LEVEL 13</div>
 <h1>模块与可见性</h1><p class="intro">把计价逻辑藏进模块，只公开需要的入口。</p><h3><small>01</small>核心概念</h3><p>Cargo 包由清单描述。crate 是编译单元，mod 把代码划分为模块。路径中的双冒号连接层级，use 让名字更短。</p><h3><small>02</small>实现细节</h3><p>子模块内的函数默认对父模块私有。pub(super) 向父模块开放，pub 还受上级路径可见性限制。这里通过子模块的公开函数取价格。</p>

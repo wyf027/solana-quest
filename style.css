@@ -541,3 +541,13 @@ mark{color:var(--gold);background:none}
 }
 @media(max-width:350px){header{padding-inline:8px}.account .plain{width:27px}.switcher{margin-right:1px}.logo{gap:4px;font-size:10px}}
 @media print{.forge{background:white}.forge output,.forge small,.forge .label{color:black}}
+
+/* Background URLs for the handbook pseudo-element resolve from this stylesheet. */
+[data-course=rust] .handbook[data-chapter="1"]{--bg:url(rust/assets/sky1.png)}
+[data-course=rust] .handbook[data-chapter="2"]{--bg:url(assets/sky1.png)}
+[data-course=rust] .handbook[data-chapter="3"]{--bg:url(rust/assets/sky3.png)}
+[data-course=rust] .handbook[data-chapter="4"]{--bg:url(assets/sky2.png)}
+[data-course=rust] .handbook[data-chapter="5"]{--bg:url(rust/assets/sky5.png)}
+[data-course=rust] .handbook[data-chapter="6"]{--bg:url(assets/sky3.png)}
+[data-course=rust] .handbook[data-chapter="7"]{--bg:url(rust/assets/sky7.png)}
+[data-course=rust] .handbook[data-chapter="8"]{--bg:url(assets/sky4.png)}

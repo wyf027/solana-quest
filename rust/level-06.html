@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 06 关 · Copy 与 Clone | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(../assets/sky1.png)">
+<body class="handbook" data-chapter="2">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 02 · LEVEL 06</div>
 <h1>Copy 与 Clone</h1><p class="intro">判断给整数和字符串重新命名会发生什么。</p><h3><small>01</small>核心概念</h3><p>i32 等实现 Copy 的类型做按值赋值时会复制，原值仍可使用。String 没有实现 Copy。一个元组的所有元素都实现 Copy 时，元组才可以 Copy。</p><h3><small>02</small>实现细节</h3><p>Clone 是显式复制接口，具体代价取决于类型。对 String 调用 clone 可独立修改内容。对整数修改副本不会改变原数。</p>

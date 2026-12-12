@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 10 关 · 枚举与匹配 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(assets/sky3.png)">
+<body class="handbook" data-chapter="3">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 03 · LEVEL 10</div>
 <h1>枚举与匹配</h1><p class="intro">用互斥的状态描述一扇闸门。</p><h3><small>01</small>核心概念</h3><p>enum 列出有限的变体。Open 可以携带通行额度，Closed 不需要虚构一个数字。一个值在同一时刻只属于一种变体。</p><h3><small>02</small>实现细节</h3><p>match 从上到下选择首个匹配分支，要求覆盖所有可能。模式可解包变体，守卫 if 可加条件。两个分支可能都能匹配时要先放更具体的。</p>

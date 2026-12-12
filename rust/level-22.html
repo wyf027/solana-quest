@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 22 关 · 测试与断言 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(../assets/sky3.png)">
+<body class="handbook" data-chapter="6">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 06 · LEVEL 22</div>
 <h1>测试与断言</h1><p class="intro">用边界样例验证通过条件。</p><h3><small>01</small>核心概念</h3><p>assert_eq! 检查两个值是否相等，失败时报告差异。写测试时先明确需求给出的预期值，避免复制被测函数内部逻辑来生成答案。</p><h3><small>02</small>实现细节</h3><p>在函数上加 #[test]，通过 cargo test 运行。这里直接调用断言展示结果。阈值为 10 时，9、10、11 能分别覆盖边界两侧和边界本身。</p>

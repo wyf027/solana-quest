@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 26 关 · 通道传信 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(assets/sky7.png)">
+<body class="handbook" data-chapter="7">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 07 · LEVEL 26</div>
 <h1>通道传信</h1><p class="intro">用消息把补给送到接收端。</p><h3><small>01</small>核心概念</h3><p>mpsc::channel 产生发送端 tx 和接收端 rx。多个生产者可以各持有一个发送端，接收端按消息到达顺序取值。</p><h3><small>02</small>实现细节</h3><p>send 成功会把值交给通道。recv 在没有消息且仍有发送端时等待。所有发送端都释放且缓冲耗尽后，recv 返回错误。</p>

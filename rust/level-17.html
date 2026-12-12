@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 17 关 · 泛型函数 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(assets/sky5.png)">
+<body class="handbook" data-chapter="5">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 05 · LEVEL 17</div>
 <h1>泛型函数</h1><p class="intro">让同一段逻辑处理不同类型的货物。</p><h3><small>01</small>核心概念</h3><p>写成 fn pick&lt;T&gt; 时，T 是调用时确定的类型参数。只把值传入和返回通常不需要额外能力。编译器会为用到的具体类型生成对应实现。</p><h3><small>02</small>实现细节</h3><p>同一个 T 在一次调用中要一致。要接收两个不相干的类型，可以分别引入 T 和 U。若要比较大小，还需声明相应的 trait 约束。</p>

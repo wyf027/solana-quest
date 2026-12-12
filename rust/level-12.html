@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 12 关 · Result 与问号 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(assets/sky3.png)">
+<body class="handbook" data-chapter="3">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 03 · LEVEL 12</div>
 <h1>Result 与问号</h1><p class="intro">把输入解析失败交给调用者处理。</p><h3><small>01</small>核心概念</h3><p>Result&lt;T,E&gt; 用 Ok 保存成功值，用 Err 携带错误。parse::&lt;i32&gt;() 把字符串转为有符号整数，空文本或字母会产生解析错误。</p><h3><small>02</small>实现细节</h3><p>问号在 Ok 时取出值，在 Err 时提前返回兼容的错误。这里 map_err 先把错误转换成简短标签，只有成功才会乘二。</p>

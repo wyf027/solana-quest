@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 27 关 · 共享计数器 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(assets/sky7.png)">
+<body class="handbook" data-chapter="7">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 07 · LEVEL 27</div>
 <h1>共享计数器</h1><p class="intro">让工匠安全地更新同一份库存。</p><h3><small>01</small>核心概念</h3><p>Arc 用原子引用计数让线程共享所有权。它不会自动为内部数据提供可变访问。Mutex 保证同一时刻只有一个线程拿到锁。</p><h3><small>02</small>实现细节</h3><p>lock 返回的守卫离开作用域时会释放锁。这里先等待工匠结束，再读取总量。不要持有工匠需要的锁去等待它结束。</p>

@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 16 关 · 哈希表计数 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(../assets/sky2.png)">
+<body class="handbook" data-chapter="4">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 04 · LEVEL 16</div>
 <h1>哈希表计数</h1><p class="intro">把一串物品名变成可查询的库存表。</p><h3><small>01</small>核心概念</h3><p>HashMap&lt;K,V&gt; 用键查询值。同一个键再次 insert 会替换旧值。频率统计要读取旧值再累加，不能每次都写 1。</p><h3><small>02</small>实现细节</h3><p>entry(key).or_insert(0) 返回该键对应值的可变引用。星号解引用后即可递增。表的遍历顺序没有固定保证，测试时可直接查指定键。</p>

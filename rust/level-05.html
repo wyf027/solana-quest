@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 05 关 · 所有权与移动 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(../assets/sky1.png)">
+<body class="handbook" data-chapter="2">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 02 · LEVEL 05</div>
 <h1>所有权与移动</h1><p class="intro">观察一张船票转交后，谁还可以使用它。</p><h3><small>01</small>核心概念</h3><p>String 管理一块字符串存储。把它按值赋给另一个变量时，所有权通常移动到新名字。原绑定不能再读，拥有者离开作用域后会释放资源。</p><h3><small>02</small>实现细节</h3><p>先对比移动、clone 和共享引用。clone 为 String 复制一份独立内容，借用只允许临时访问。E0382 表示使用了已移动的值。</p>

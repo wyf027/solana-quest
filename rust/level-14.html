@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第 14 关 · 向量与容量 | Rust Quest</title>
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="../style.css"></head>
-<body class="handbook" style="--bg:url(../assets/sky2.png)">
+<body class="handbook" data-chapter="4">
 <div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Rust <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
 <article class="article frame"><div class="kicker">CHAPTER 04 · LEVEL 14</div>
 <h1>向量与容量</h1><p class="intro">手动追踪动态数组的长度。</p><h3><small>01</small>核心概念</h3><p>Vec&lt;T&gt; 连续保存同一类型的值。push 在尾部追加，pop 移除最后一项并返回 Option。创建空向量时，编译器有时需要元素类型提示。</p><h3><small>02</small>实现细节</h3><p>len 是已存的数量，capacity 是当前分配能容纳的数量。扩容可能搬迁内存，因此不能在 push 之后继续使用先前指向元素的借用。</p>
