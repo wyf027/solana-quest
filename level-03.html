@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 03 关 · 搭建开发环境 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 01 · LEVEL 03</div>
+<h1>搭建开发环境</h1>
+<p class="intro">检查 Rust、Solana CLI 和 Anchor 的工具链。</p>
+<h3><small>01</small>读懂工具分工</h3><p>Rust 编译器 rustc 处理语言，Cargo 管理依赖和构建。Anchor 是开发 Solana 程序的框架和工具链，能描述账户约束、生成接口并组织测试。不同课例可能锁定不同版本。</p><h3><small>02</small>选好练习网络</h3><p>Solana CLI 可以检查地址、网络和余额。localnet 指本机测试网络，Surfpool 能提供本地测试环境。Devnet 是共享开发网络，两者的账户和余额彼此独立。</p><h3><small>03</small>做一次环境体检</h3><p>下方命令只用于查看配置和版本，网页不会替你执行。先核对 Anchor.toml 和 Cargo.toml。RPC URL 是节点的访问地址，练习前确认指向本地或 Devnet，只用独立的测试钱包。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>rustc --version
+cargo --version
+solana --version
+anchor --version
+solana config get
+# 查看 RPC URL，确认目标网络</pre></div>
+<div data-standalone="2"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>团队要在电脑上快速重复测试，又不依赖共享开发网，应选什么？</summary><p><b>本地测试环境，如 Surfpool</b>。在本机启动测试环境，可以反复初始化并检查测试状态。</p></details><details><summary>刚克隆一份 Anchor 教程，构建前应该先检查什么？</summary><p><b>项目声明的版本和本地工具版本</b>。不同教程使用的框架版本可能不同，先确认项目的兼容范围。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>按照原课链接安装本机所需工具。把上面的版本输出和所用网络整理成环境清单，隐藏个人路径与密钥信息。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/03-local-installation" target="_blank" rel="noopener">训练营第 03 课 ↗</a><a href="https://solana.com/docs/intro/installation" target="_blank" rel="noopener">安装开发工具 ↗</a></div></section>
+<div class="foot">第 1 章 · 启程群岛　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-02.html">← 上一讲</a><a class="primary" href="index.html#level/03">挑战第 03 关</a><a href="level-04.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

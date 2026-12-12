@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 09 关 · 稳定币发行 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 03 · LEVEL 09</div>
+<h1>稳定币发行</h1>
+<p class="intro">分清铸币权限与累计额度，拦住超额发行。</p>
+<h3><small>01</small>谁可以发行</h3><p>Mint 账户记录代币精度、供应量以及铸币权限等信息。训练营用 Token-2022 创建代币，将铸币权限交给程序控制的 PDA。示例演示发行管理，代币价格不会自动稳定。</p><h3><small>02</small>分配权限</h3><p>管理员管理铸币人和额度，授权铸币人提交申请。程序先确认没有暂停，再检查申请人的资格和剩余额度，最后通过 CPI 调用代币程序。</p><h3><small>03</small>累计量与供应量</h3><p>累计铸造量按铸币人统计。持有人销毁代币会减少当前总供应量，但不会自动减少这个示例中的个人累计铸造量。计算时要统一成最小单位。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>某铸币人额度    1,000
+历史累计铸造      600
+持有人销毁        100
+剩余可铸额度      400  = 1,000 − 600</pre></div>
+<div data-standalone="8"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>程序进入暂停铸币状态，授权人仍有额度，如何处理新申请？</summary><p><b>拒绝本次申请</b>。全局暂停条件优先于个人可用额度。</p></details><details><summary>代币精度为 6，2.5 枚代币对应多少个最小单位？</summary><p><b>2,500,000</b>。将十进制数量按 10 的 6 次方换算，链上以整数表示。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>给额度检查加三组测试，分别提交剩余额度减一、恰好等于额度、额度加一。每组重新初始化，核对累计量与总供应量。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/09-stablecoin-on-solana" target="_blank" rel="noopener">训练营第 09 课 ↗</a><a href="https://solana.com/docs/tokens" target="_blank" rel="noopener">代币与扩展 ↗</a></div></section>
+<div class="foot">第 3 章 · 极光雪境　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-08.html">← 上一讲</a><a class="primary" href="index.html#level/09">挑战第 09 关</a><a href="level-10.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

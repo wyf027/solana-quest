@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 01 关 · 初识 Solana | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 01 · LEVEL 01</div>
+<h1>初识 Solana</h1>
+<p class="intro">跟随一笔转账，认识钱包、程序和账户。</p>
+<h3><small>01</small>一张共享的账本</h3><p>小岚想给小舟转 2 SOL。SOL 是 Solana 的原生代币。钱包负责展示余额，真正的余额记录在网络维护的账户里。只修改网页显示的数字，其他人看到的余额不会变。</p><h3><small>02</small>谁在做决定</h3><p>DApp 是与区块链交互的应用。它组装指令，说明调用哪个程序、用到哪些账户、要做什么。普通钱包使用私钥签名，证明用户授权了这笔交易。收款只需提供公开地址。</p><h3><small>03</small>从发送到入账</h3><p>RPC 是应用读取链上数据、提交交易的接口。签名后，应用通过 RPC 节点把交易发给网络。验证节点按程序规则处理交易。收到交易签名后，还要查询执行结果。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>小岚 5 SOL，给小舟转出 2 SOL
+转账前   小岚 5    小舟 1
+转账后   小岚 3    小舟 3
+本例忽略交易手续费</pre></div>
+<div data-standalone="0"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>朋友要向你转账，你应该提供什么？</summary><p><b>钱包公开地址</b>。地址用于收款。私钥和助记词能控制钱包，不能分享。</p></details><details><summary>钱包刚刚签名，应用能直接显示转账成功吗？</summary><p><b>还要提交并检查执行结果</b>。签名只是授权。交易可能尚未发送，也可能执行失败。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>画出一张转账时序图。标出 DApp、钱包、RPC 与网络四个角色，再加一条“用户拒签”的分支。拒签后应停在发送之前。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/01-intro" target="_blank" rel="noopener">训练营第 01 课 ↗</a><a href="https://solana.com/docs/core/transactions" target="_blank" rel="noopener">Solana 交易与指令 ↗</a></div></section>
+<div class="foot">第 1 章 · 启程群岛　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><span></span><a class="primary" href="index.html#level/01">挑战第 01 关</a><a href="level-02.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

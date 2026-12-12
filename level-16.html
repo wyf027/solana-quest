@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 16 关 · 生产部署与对账 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky4.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 04 · LEVEL 16</div>
+<h1>生产部署与对账</h1>
+<p class="intro">处理超时、重复通知和漏记交易，完成最终试炼。</p>
+<h3><small>01</small>支付前检查</h3><p>为测试订单绑定业务编号、目标网络、代币 Mint、收款账户和最小单位金额。RPC 可能限流或掉线，需要备用节点和告警。费用账户余额不足也可能造成发送失败。</p><h3><small>02</small>确认状态与重试</h3><p>processed 表示节点已经处理，confirmed 表示获得更强的集群确认，finalized 的最终性更强。确认级别和执行成功是两件事。对本例订单要求 finalized 且 err 为空。超时时先查询原签名，不要直接重建交易。</p><h3><small>03</small>建立可回放的账本</h3><p>按签名和指令位置标识一条转账事件，防止重复通知。将合规的事件关联到业务订单，事务内只入账一次。定期按保存的进度回补历史记录，与链上结果核对，异常留待复查。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>订单 T8   期望 500 个最小单位，Mint M
+S1 / 0    finalized   err=null  M  500   ✓
+S1 / 0    同一事件再次到达                跳过
+S2 / 1    confirmed   err=null  M  500   等待
+S3 / 0    finalized   err=null  X  500   拒绝</pre></div>
+<div data-standalone="15"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>发送后 RPC 超时，已保存原签名，该先做什么？</summary><p><b>查询原签名状态和订单记录</b>。超时表示结果未知。先查链上和本地状态，避免重复提交。</p></details><details><summary>同一笔交易内有两条转账，如何区分事件？</summary><p><b>交易签名加指令位置</b>。指令路径能区分同笔交易中的多条事件，包括内部指令。</p></details><details><summary>订单状态已 finalized，但 err 不为空，是否记为支付成功？</summary><p><b>不能，交易执行失败</b>。最终性描述记录的稳定程度，不保证执行成功。</p></details><details><summary>实时订阅断开了十分钟，恢复后还要做什么？</summary><p><b>从检查点回补并去重对账</b>。订阅可能漏事件，回补与幂等写入可以修复中断造成的缺口。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>为你自己的金库、托管或支付项目制作演示。提供架构图、可复现测试、故障恢复记录和两分钟录屏。明确标注上游代码与自己新增的模块，性能数据以实测为准。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/16-production-deployment" target="_blank" rel="noopener">训练营第 16 课 ↗</a><a href="https://solana.com/docs/rpc/http/getsignaturesforaddress" target="_blank" rel="noopener">历史签名查询 ↗</a></div></section>
+<div class="foot">第 4 章 · 星穹之城　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-15.html">← 上一讲</a><a class="primary" href="index.html#level/16">挑战第 16 关</a><span></span></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

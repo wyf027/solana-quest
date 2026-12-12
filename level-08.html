@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 08 关 · 隐私转账 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky2.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 02 · LEVEL 08</div>
+<h1>隐私转账</h1>
+<p class="intro">追踪一份零知识证明，区分承诺、证明和防重复标记。</p>
+<h3><small>01</small>存入时留下承诺</h3><p>教学项目把秘密值、金额等输入哈希得到承诺，再放进 Merkle 树。树根是整批承诺的摘要。用户需要保存私有输入，用它们在后续证明自己知道某笔有效存款。</p><h3><small>02</small>提取时给出证明</h3><p>Noir 电路描述需要满足的条件。生成的零知识证明让链上验证器检查这些条件，同时隐藏所用的具体存款。金额等公开输入依然可见，不能从中推断完全匿名。</p><h3><small>03</small>禁止重复使用</h3><p>同一份存款会对应可重复计算的公开作废标记，即 nullifier hash。程序检查标记未使用、证明有效等条件，再记录已使用的标记并转账。这里仅模拟判断。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>已使用标记    {N1, N3}
+请求 N3      证明有效，但已使用 → 拒绝
+请求 N7      证明有效，首次使用 → 记录 N7
+再次 N7      已经使用           → 拒绝</pre></div>
+<div data-standalone="7"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>Merkle 树根概括了什么？</summary><p><b>一组叶子承诺</b>。根是由叶子逐层计算的摘要，证明可以把成员关系绑定到它。</p></details><details><summary>有了有效证明，为什么还要查作废标记？</summary><p><b>防止同一份存款重复提取</b>。证明有效与是否已提取是两个需要分别验证的问题。</p></details><details><summary>要复查 AI 写的验证逻辑，哪组测试更充分？</summary><p><b>有效、无效、重复三类</b>。必须覆盖拒绝路径，尤其是重复使用。</p></details><details><summary>程序已记录标记，但同笔交易的转账失败了，结果是什么？</summary><p><b>本次标记写入随交易回滚</b>。同一交易内的数据写入和转账受原子性约束。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>阅读原仓库第 8 课 main 目录的电路说明。画出公开输入、私有输入和验证结果，用虚构标记编写去重测试，无需部署。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/08-private-transfers" target="_blank" rel="noopener">训练营第 08 课 ↗</a><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/08-private-transfers/main" target="_blank" rel="noopener">电路与验证流程 ↗</a></div></section>
+<div class="foot">第 2 章 · 赤霞神社　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-07.html">← 上一讲</a><a class="primary" href="index.html#level/08">挑战第 08 关</a><a href="level-09.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

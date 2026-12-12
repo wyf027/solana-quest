@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 13 关 · 链上藏品与 RWA | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky4.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 04 · LEVEL 13</div>
+<h1>链上藏品与 RWA</h1>
+<p class="intro">管理限量藏品的库存，区分链上凭证与实物。</p>
+<h3><small>01</small>凭证与实物</h3><p>RWA 指现实世界资产。以限量明信片为例，链上凭证可记录归属，但实物是否存在、如何交付仍依赖链下流程。练习将原课的限量收藏逻辑改造成星空明信片。</p><h3><small>02</small>按余量分配</h3><p>藏品账户记录每种款式的剩余量。按剩余数量加权，某一款被选中的概率等于该款剩余量除以所有款式的剩余量。余量为零的款式不能再选。</p><h3><small>03</small>从铸造到兑换</h3><p>铸造时要同时更新库存。若允许兑换实物，应核对凭证持有人，记录唯一兑换状态，并给发货系统一个可重复查询的订单号。库存分配的计算与随机源可信度是两件事。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>普通款  9 张   星光款  1 张
+下一张为星光款的概率   1 / 10 = 10%
+抽走 5 张普通款后       1 / 5  = 20%</pre></div>
+<div data-standalone="12"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>所有款式都已售罄，应当怎么做？</summary><p><b>停止铸造并提示售罄</b>。总量为零时不存在下一次有效分配。</p></details><details><summary>链上记录了兑换请求，是否证明快递已经签收？</summary><p><b>还需核实线下物流记录</b>。链上状态只能反映已提交的信息，履约还依赖真实的线下流程。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>设计一份明信片兑换状态表，把可兑换、已登记、已发货、已签收分开。用同一个兑换编号重复提交两次，检查只生成一笔发货任务。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/13-solana-rwa-labubu" target="_blank" rel="noopener">训练营第 13 课 ↗</a><a href="https://solana.com/docs/tokens" target="_blank" rel="noopener">代币与扩展 ↗</a></div></section>
+<div class="foot">第 4 章 · 星穹之城　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-12.html">← 上一讲</a><a class="primary" href="index.html#level/13">挑战第 13 关</a><a href="level-14.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

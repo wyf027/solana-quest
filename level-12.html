@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 12 关 · x402 支付 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 03 · LEVEL 12</div>
+<h1>x402 支付</h1>
+<p class="intro">用一次 HTTP 请求，走通付费接口的完整流程。</p>
+<h3><small>01</small>访问需要付费的资源</h3><p>客户端请求一份天气报告。服务端返回 HTTP 402 Payment Required，并列出接受的网络、资产、收款方和金额等条件。此时没有支付成功。</p><h3><small>02</small>带着支付授权重试</h3><p>客户端核对条件，取得用户授权，按约定的支付方案构造支付载荷，再携带载荷请求同一资源。课堂流程使用模拟载荷，不需要钱包或密钥。</p><h3><small>03</small>验证和结算</h3><p>在本例的同步流程中，资源服务器可委托 facilitator 验证和结算。服务端确认结果后返回内容。同一业务请求的重试应沿用业务标识，并核对已记录的支付状态。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>客户端    →  GET /weather
+服务端    ←  402 + 支付条件
+客户端    →  GET /weather + 支付载荷
+服务端    ↔  验证并结算
+客户端    ←  200 + 天气报告</pre></div>
+<div data-standalone="11"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>收到 HTTP 402 表示什么？</summary><p><b>该资源需要支付</b>。响应提供支付要求，不能作为收据。</p></details><details><summary>两种代币同名时，应核对哪个字段来确认接受的资产？</summary><p><b>指定网络上的 Mint 地址</b>。同名资产可以对应不同 Mint，必须核对目标网络和预期地址。</p></details><details><summary>支付接口超时，服务端已有这笔请求的成功记录，应该怎么做？</summary><p><b>核对请求后返回已记录的结果</b>。幂等处理要保证同一次业务请求不会重复收款。</p></details><details><summary>支付必须通过兑换筹集，兑换已低于最低接收量，该怎么处理？</summary><p><b>停止兑换并重新报价</b>。最低接收量保护用户，应明确提示报价变化。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>搭建本地模拟天气接口，用固定测试载荷演示 402、验证失败、验证成功和同一请求重放。写断言，确保重放不增加收款次数。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/12-solana-x402-demo" target="_blank" rel="noopener">训练营第 12 课 ↗</a><a href="https://docs.cdp.coinbase.com/x402/core-concepts/http-402" target="_blank" rel="noopener">x402 支付流程 ↗</a></div></section>
+<div class="foot">第 3 章 · 极光雪境　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-11.html">← 上一讲</a><a class="primary" href="index.html#level/12">挑战第 12 关</a><a href="level-13.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

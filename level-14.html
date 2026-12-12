@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 14 关 · 移动开发环境 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky4.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 04 · LEVEL 14</div>
+<h1>移动开发环境</h1>
+<p class="intro">认识 Android 端的 DApp、钱包和 MWA 会话。</p>
+<h3><small>01</small>应用之间怎么通信</h3><p>Mobile Wallet Adapter，简称 MWA，是移动应用向兼容钱包发起授权和签名等请求的协议。应用准备交易，用户在钱包内确认。应用无需读取私钥。</p><h3><small>02</small>准备测试设备</h3><p>训练营的移动计数器示例以 Android 为目标。准备 Android 开发环境、可运行应用的设备或模拟器，以及支持 MWA 的测试钱包。先验证调起钱包和返回应用的流程。</p><h3><small>03</small>理解三个角色</h3><p>MWA 负责应用与钱包的通信。支持 Seed Vault 的设备可通过此系统服务保护密钥。dApp Store 负责应用分发。授权连接和签署具体交易是不同操作。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>React Native 应用  →  发起 MWA 会话
+钱包应用           →  用户选择账户并授权
+React Native 应用  ←  获得授权账户信息
+签署具体交易时还要发送签名请求</pre></div>
+<div data-standalone="13"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>MWA 解决什么问题？</summary><p><b>移动 DApp 与钱包之间的通信</b>。MWA 定义双方如何传递授权与签名等请求。</p></details><details><summary>用户取消连接，应用应如何显示？</summary><p><b>保持未连接并允许重新发起</b>。取消请求不产生新的授权，界面要与会话状态一致。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>画出连接钱包的状态图。列出未安装钱包、用户取消、授权成功和返回应用四条路径，并为每条路径写一句用户提示。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/14-solana-mobile-setup" target="_blank" rel="noopener">训练营第 14 课 ↗</a><a href="https://docs.solanamobile.com/react-native/using_mobile_wallet_adapter" target="_blank" rel="noopener">移动钱包会话 ↗</a></div></section>
+<div class="foot">第 4 章 · 星穹之城　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-13.html">← 上一讲</a><a class="primary" href="index.html#level/14">挑战第 14 关</a><a href="level-15.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

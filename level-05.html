@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 05 关 · AI 协作开发 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky2.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 02 · LEVEL 05</div>
+<h1>AI 协作开发</h1>
+<p class="intro">为 AI 提供项目上下文，给生成代码设计验收条件。</p>
+<h3><small>01</small>把需求说具体</h3><p>准备让 AI 为投票程序增加时间检查。先列出 Anchor 版本、现有指令签名、可修改的文件和目标行为。只交给它必要的公开代码，排除私钥、助记词和服务凭据。</p><h3><small>02</small>先写例子</h3><p>如果规则是开始时间之后、截止时间之前或恰好截止时能投票，就把区间写成 (start, end]。用起点前后、终点前后几个时间值做测试，减少自然语言的歧义。</p><h3><small>03</small>让结果可以复查</h3><p>先核对官方文档和项目依赖，再看改动范围。检查账户约束与错误分支，运行相应测试并保存输出。模型的成功描述不能代替测试记录。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>任务   仅补充 vote 的时间边界测试
+依据   当前投票合约与 Anchor.toml
+规则   start &lt; now &amp;&amp; now &lt;= end
+验收   覆盖 start、start+1、end、end+1</pre></div>
+<div data-standalone="4"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>模型生成的调用在当前版本报错，优先检查什么？</summary><p><b>本地依赖与对应版本的 API</b>。接口会随版本变化。用项目锁定的版本核对文档。</p></details><details><summary>哪一项最能证明边界逻辑符合需求？</summary><p><b>可复现且已通过的边界测试</b>。明确输入和预期输出，才便于独立复查。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>用上方模板为下一关写一份测试需求。保存 AI 生成的补丁，人工检查它是否擅自修改了投票规则，并记录测试结果。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/05-ai-best-practice" target="_blank" rel="noopener">训练营第 05 课 ↗</a><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/blob/main/05-ai-best-practice/README.md" target="_blank" rel="noopener">原课协作建议 ↗</a></div></section>
+<div class="foot">第 2 章 · 赤霞神社　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-04.html">← 上一讲</a><a class="primary" href="index.html#level/05">挑战第 05 关</a><a href="level-06.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

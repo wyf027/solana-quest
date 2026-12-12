@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 04 关 · 第一个 DApp | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 01 · LEVEL 04</div>
+<h1>第一个 DApp</h1>
+<p class="intro">串起 Anchor 金库、生成客户端和网页交互。</p>
+<h3><small>01</small>准备一座个人金库</h3><p>HelloSolar 示例把 Next.js 页面与 Anchor 金库连接起来。程序派生地址 PDA 由程序 ID 和一组种子等确定，可用钱包公钥区分用户。PDA 没有对应的私钥。</p><h3><small>02</small>程序如何告诉前端用法</h3><p>构建 Anchor 程序会产生 IDL 接口描述，包含指令、参数和账户等信息。Codama 读取 IDL 生成 TypeScript 客户端。如果改了指令参数，客户端也要同步更新。</p><h3><small>03</small>验证用户的操作</h3><p>前端用客户端组装存款指令，钱包授权后提交，再查询交易结果与金库状态。本地 LiteSVM 测试可以先验证存取款逻辑。构建成功和部署成功是两个独立步骤。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre># 在 HelloSolar 目录中，依赖已就绪
+npm run anchor-build  # 构建程序
+npm run codama:js     # 生成客户端
+npm run dev           # 启动网页
+# 连接前确认网络与程序 ID 一致</pre></div>
+<div data-standalone="3"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>如果两位用户需要各自独立的金库，哪种种子更合适？</summary><p><b>固定前缀加各自的钱包公钥</b>。在相同程序下把用户公钥加入种子，能区分不同用户的金库。</p></details><details><summary>谁可以用来生成 TypeScript 程序客户端？</summary><p><b>Codama</b>。Codama 可以读取接口定义，并生成可供前端使用的类型与函数。</p></details><details><summary>用户拒绝签名后，页面应该怎么做？</summary><p><b>保留原余额，提示已取消</b>。没有获得授权，就不能将这笔用户交易视为已提交。</p></details><details><summary>交易执行成功，但页面仍显示旧余额，首先做什么？</summary><p><b>从正确网络重新读取金库账户</b>。交易结果与界面缓存可能不同步，先刷新链上状态，避免重复操作。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>运行原课中的金库测试，在项目中补充一条提款超过余额时被拒绝的测试。记录执行前后余额与实际错误，再把测试步骤写进 README。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/04-helloworld-dapp" target="_blank" rel="noopener">训练营第 04 课 ↗</a><a href="https://solana.com/docs/core/pda" target="_blank" rel="noopener">程序派生地址 ↗</a></div></section>
+<div class="foot">第 1 章 · 启程群岛　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-03.html">← 上一讲</a><a class="primary" href="index.html#level/04">挑战第 04 关</a><a href="level-05.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 15 关 · 移动计数器 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky4.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 04 · LEVEL 15</div>
+<h1>移动计数器</h1>
+<p class="intro">把移动端点击转换成链上指令，正确刷新计数。</p>
+<h3><small>01</small>一次点击的旅程</h3><p>React Native 读取当前计数，构造 Anchor 的 increment 指令。应用把待签交易交给 MWA 会话，通过钱包申请签名并发送交易。</p><h3><small>02</small>标记进行中</h3><p>提交期间禁用重复点击，保存交易签名。签名返回后，应用仍要确认该交易执行结果，随后重新读取正确网络上的计数账户。</p><h3><small>03</small>处理多人操作</h3><p>如果另一台设备也更新了同一账户，本机展示的旧值加一未必等于最新状态。遇到超时，保持待确认，先查询已有交易。用户取消签名则恢复原显示。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>读取账户     count = 7
+本机发出     increment   → 等待确认
+另一台设备   increment   → 成功
+本机确认后再次读取账户    → 9</pre></div>
+<div data-standalone="14"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>发出请求后用户迅速点击第二次，怎样减少重复提交？</summary><p><b>等待确认时禁用提交按钮</b>。锁定进行中的操作能减少重复点击，关键业务还需服务端或链上幂等。</p></details><details><summary>两台设备都成功更新同一计数器，最终展示依据是什么？</summary><p><b>重新获取的链上账户值</b>。共享状态不由本地点击次数决定。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>为计数器写一个界面状态机，覆盖空闲、待签名、已提交、成功、拒签、结果未知。用模拟 RPC 返回值测试未知状态能否恢复。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/15-solana-mobile-counter" target="_blank" rel="noopener">训练营第 15 课 ↗</a><a href="https://docs.solanamobile.com/react-native/using_mobile_wallet_adapter" target="_blank" rel="noopener">移动钱包会话 ↗</a></div></section>
+<div class="foot">第 4 章 · 星穹之城　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-14.html">← 上一讲</a><a class="primary" href="index.html#level/15">挑战第 15 关</a><a href="level-16.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

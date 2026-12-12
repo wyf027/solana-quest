@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 02 关 · 区块链基础 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky1.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 01 · LEVEL 02</div>
+<h1>区块链基础</h1>
+<p class="intro">读懂账户状态，预测一笔交易的执行结果。</p>
+<h3><small>01</small>把状态和规则分开</h3><p>Solana 用地址定位账户。账户可记录 lamports、所有者程序和 data 等字段。程序负责执行规则，业务状态通常存放在独立的数据账户里。例如投票程序读写候选人账户中的票数。</p><h3><small>02</small>一笔交易，多个指令</h3><p>一次交易可以打包多条指令，每条指令都指明目标程序、账户列表和参数。程序对账户数据的修改受所有权、可写标记及业务权限限制。</p><h3><small>03</small>成功就一起生效</h3><p>普通转账交易的业务修改具有原子性。一条指令失败，整笔交易的业务变更回滚。已上链执行失败的交易仍可能扣手续费。1 SOL 等于 10 亿 lamports。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>开始   A = 8   B = 0   C = 0
+① A → B    3 SOL  成功
+② A → C    6 SOL  余额不足
+回滚   A = 8   B = 0   C = 0
+本例忽略交易手续费</pre></div>
+<div data-standalone="1"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>一个投票应用关闭浏览器后，票数保存在哪里？</summary><p><b>链上的数据账户</b>。程序负责执行投票逻辑，更新后的票数存放在数据账户中。</p></details><details><summary>一笔已经上链执行失败的交易，哪种情况可能发生？</summary><p><b>业务回滚但扣了交易费</b>。原子性保证业务结果整体生效或回滚，网络仍可能收取交易费。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>设计两组测试。一组两笔转账都成功，一组第二条指令失败。分别写出 A、B、C 的预期余额，再单独记录手续费由谁承担。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/02-blockchain-basics" target="_blank" rel="noopener">训练营第 02 课 ↗</a><a href="https://solana.com/docs/core/accounts" target="_blank" rel="noopener">账户的字段与权限 ↗</a></div></section>
+<div class="foot">第 1 章 · 启程群岛　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-01.html">← 上一讲</a><a class="primary" href="index.html#level/02">挑战第 02 关</a><a href="level-03.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

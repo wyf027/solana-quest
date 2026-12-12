@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 06 关 · 链上投票 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky2.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 02 · LEVEL 06</div>
+<h1>链上投票</h1>
+<p class="intro">用程序的时间条件，判断谁能投出有效票。</p>
+<h3><small>01</small>一场投票要存什么</h3><p>投票账户保存标题与时间窗口，候选人账户保存名称和票数。用 poll_id 等种子派生 PDA，让程序知道本次投票该访问哪个账户。</p><h3><small>02</small>仔细读比较符</h3><p>训练营示例从 Clock 读取链上 Unix 时间。now 大于 end 就结束，小于或等于 start 就还没开始。因此窗口是 (start, end]。这是这份合约的约定。</p><h3><small>03</small>次数要单独限制</h3><p>时间检查只回答何时可以投票。若要求一个钱包每场只能投一次，可按投票标识和投票人公钥派生投票凭证，用首次创建和签名约束记录已投状态。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>// 根据原程序简写
+if now &gt; end    { return VotingEnded }
+if now &lt;= start { return VotingNotStarted }
+candidate.votes += 1</pre></div>
+<div data-standalone="5"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>要避免用户修改电脑时间影响投票，应采用什么时间？</summary><p><b>链上 Clock 时间</b>。程序应使用网络提供的时钟进行判断。</p></details><details><summary>要记录一个钱包在一场投票中的已投状态，应区分哪两个值？</summary><p><b>poll_id 与投票人公钥</b>。同一钱包可参与不同投票，所以键需要同时包含场次和钱包。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>在原投票程序的测试中加入四个时间边界。另写一个方案说明如何新增 VoteReceipt 账户，以及第二次投票应返回哪类错误。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/06-voting" target="_blank" rel="noopener">训练营第 06 课 ↗</a><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/blob/main/06-voting/anchor/programs/voting/src/lib.rs" target="_blank" rel="noopener">投票边界源码 ↗</a></div></section>
+<div class="foot">第 2 章 · 赤霞神社　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-05.html">← 上一讲</a><a class="primary" href="index.html#level/06">挑战第 06 关</a><a href="level-07.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

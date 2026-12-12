@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 10 关 · 稳定币兑换 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 03 · LEVEL 10</div>
+<h1>稳定币兑换</h1>
+<p class="intro">读懂 StableSwap 报价，用整数计算最低接收量。</p>
+<h3><small>01</small>池子里的两种资产</h3><p>流动性提供者向双币池存入代币，取得代表池份额的 LP Token。移除流动性时销毁 LP Token，按规则取回对应的池内资产。</p><h3><small>02</small>为什么用 StableSwap</h3><p>当两种资产预期价值接近且储备均衡时，StableSwap 曲线可以降低价格影响。放大参数 A 控制曲线形状。池子严重失衡时，同样的兑换量可能得到更少输出。</p><h3><small>03</small>给交易设下限</h3><p>报价到执行之间，储备可能改变。客户端用扣费后的预期输出和滑点容忍度求最低输出，传给 swap。1 个基点是 0.01%，本练习统一向下取整。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>quote = 10000   // 最小单位，已扣费
+bps   = 50      // 0.5%
+min_out = floor(quote × (10000 − bps) / 10000)
+        = 9950
+实际输出 &lt; min_out 时拒绝兑换</pre></div>
+<div data-standalone="9"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>min_amount_out 是 9950，实际输出为 9949，该怎么做？</summary><p><b>拒绝本次兑换</b>。输出低于用户设置的最小值，应回滚。</p></details><details><summary>LP Token 在这个例子中代表什么？</summary><p><b>持有的流动性池份额</b>。LP 数量对应池份额，具体能取回多少资产取决于储备与总份额。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>编写整数报价函数，覆盖 0、50、100 个基点以及有余数的场景。用相同储备对照链上模拟输出，记录误差来源。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/10-stableswap-on-solana" target="_blank" rel="noopener">训练营第 10 课 ↗</a><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/blob/main/10-stableswap-on-solana/programs/stableswap/src/lib.rs" target="_blank" rel="noopener">StableSwap 程序源码 ↗</a></div></section>
+<div class="foot">第 3 章 · 极光雪境　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-09.html">← 上一讲</a><a class="primary" href="index.html#level/10">挑战第 10 关</a><a href="level-11.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>

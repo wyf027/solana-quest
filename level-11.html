@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 11 关 · 预测市场 | Solana Quest</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="handbook" style="--bg:url(assets/sky3.png)">
+<div class="bar"><a class="logo" href="index.html"><img src="assets/icon.svg" alt=""><span>Solana <em>Quest</em></span></a><a href="index.html">返回冒险地图</a></div>
+<article class="article frame">
+<div class="kicker">CHAPTER 03 · LEVEL 11</div>
+<h1>预测市场</h1>
+<p class="intro">读取市场状态，算出获胜者能领取的测试代币。</p>
+<h3><small>01</small>市场与用户分开记账</h3><p>Market PDA 保存问题、截止时间、两边资金池和结算结果。UserPosition PDA 用市场和用户地址区分个人份额。练习只使用虚构积分。</p><h3><small>02</small>谁来决定结果</h3><p>到期后，训练营示例由创建者手动结算。程序检查调用者和市场状态。这个设计依赖创建者如实提交结果，可以进一步设计争议窗口与超时退款。</p><h3><small>03</small>如何领取</h3><p>胜方参与人取回自己的本金，并按其在胜方池里的比例分配另一侧积分。整数除法向下取整，可能有余数。领取后要写入已领取标记，防止重复发放。</p>
+<div class="pair"><div class="example"><div class="label">实例推演</div><pre>胜方总额 80     另一侧总额 40
+个人份额 20     占胜方的 1/4
+奖励 = floor(20 × 40 / 80) = 10
+合计 = 本金 20 + 奖励 10 = 30</pre></div>
+<div data-standalone="10"></div></div>
+<h3>复习自测</h3>
+<p>先试着回答，点击问题展开解析。</p>
+<details><summary>同一钱包在两个市场的份额怎么区分？</summary><p><b>用市场地址和钱包公钥一起派生</b>。两者合起来才能标识某个用户在特定市场中的持仓。</p></details><details><summary>市场尚未结算时用户发起领取，应如何处理？</summary><p><b>拒绝并保留持仓</b>。结果尚未确定，无法验证用户是否属于胜方。</p></details>
+<section class="project"><div class="label">课后实战 · 选做</div><p>为原程序设计退款分支，约定创建者迟迟未结算时的处理方式。写出领取与退款互斥的状态条件，并加入重复请求测试。</p><div class="links"><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/tree/main/11-prediction-market" target="_blank" rel="noopener">训练营第 11 课 ↗</a><a href="https://github.com/Solana-ZH/solana-bootcamp-2026-cn/blob/main/11-prediction-market/anchor/programs/prediction_market/src/tests.rs" target="_blank" rel="noopener">市场测试源码 ↗</a></div></section>
+<div class="foot">第 3 章 · 极光雪境　｜　在线资料需联网，示例均为离线模拟。讲义可自由翻阅，闯关进度由冒险地图保存。</div>
+</article>
+<div class="bar bottom"><a href="level-10.html">← 上一讲</a><a class="primary" href="index.html#level/11">挑战第 11 关</a><a href="level-12.html">下一讲 →</a></div>
+<script src="experiments.js"></script>
+<script>addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.dataset.print="true";d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('[data-print]').forEach(d=>{delete d.dataset.print;d.open=false}))</script>
+</body></html>
