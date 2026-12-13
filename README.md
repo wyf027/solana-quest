@@ -4,8 +4,8 @@
 
 | 在线入口 | 地图 | 内容 | 满级经验 |
 | --- | --- | --- | --- |
-| [Solana Quest](https://solana-rust-quest.netlify.app/) | 4 章 · 16 关 | 钱包与账户、链上程序、DeFi、移动端与部署 | 2000 XP |
-| [Rust Quest](https://solana-rust-quest.netlify.app/rust/) | 8 章 · 32 关 | 从 Cargo、所有权到并发与终章命令行项目 | 4000 XP |
+| [Solana Quest](https://wuyangfan.netlify.app/quest/) | 4 章 · 16 关 | 钱包与账户、链上程序、DeFi、移动端与部署 | 2000 XP |
+| [Rust Quest](https://wuyangfan.netlify.app/quest/rust/) | 8 章 · 32 关 | 从 Cargo、所有权到并发与终章命令行项目 | 4000 XP |
 
 [下载整个项目](https://github.com/wyf027/solana-quest/archive/refs/heads/main.zip) · [用 Codex 制作新教程的提示词](PROMPT.md)
 
